@@ -4,7 +4,10 @@ use std::io::{self, Write};
 
 pub async fn execute(client: &GerritClient, key_id: &str, yes: bool) -> Result<()> {
     if !yes {
-        print!("Are you sure you want to delete GPG key '{}'? [y/N] ", key_id);
+        print!(
+            "Are you sure you want to delete GPG key '{}'? [y/N] ",
+            key_id
+        );
         io::stdout().flush().context("Failed to flush stdout")?;
 
         let mut input = String::new();

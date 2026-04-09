@@ -48,6 +48,7 @@ See [docs/cli-design.md](docs/cli-design.md) for a detailed breakdown of which `
 *   `gh search commits <query>` -> Search for commits by querying changes and extracting their current revisions.
 *   `gh search repos <query>` -> Search for Gerrit projects using Gerrit's query syntax.
 *   `gh browse <id>` -> Open a Gerrit change in the web browser.
+*   `gh repo clone [<repository>] [<directory>]` -> Clone a Gerrit project using `git clone`.
 *   `gh repo create <name>` -> Create a new Gerrit project.
 *   `gh repo list` -> List Gerrit projects.
 *   `gh repo delete [<name>]` -> Delete a project.
@@ -121,6 +122,7 @@ The codebase is structured to scale cleanly as more commands are added, with eac
 *   **GPG Keys**: The Gerrit REST API accepts a JSON array of raw GPG public key strings under the `"add"` field for `POST /accounts/self/gpgkeys`. We read from a file or stdin and pass the raw string. Gerrit does not natively store titles for GPG keys, so `--title` is ignored.
 *   **Label Listing**: The Gerrit REST API `GET /projects/{project-name}/labels/` does not expose the creation time or last updated time of labels. Therefore, when `gh label list` is invoked with `--sort created` (which is the default in `gh`), it defaults to sorting alphabetically by name.
 *   **Raw API Requests (`api`)**: Implementing `gh api` required exposing a `request_builder` method on `GerritClient` to allow constructing raw requests with custom HTTP methods, headers, and query parameters directly, bypassing the strict JSON serialization bounds of the other helper methods. It also required careful emulation of `gh`'s behavior where `GET` requests with payload data (`--field` or `--raw-field`) are automatically promoted to `POST` unless explicitly overriden via `-X GET`.
+*   **Repo Clone Authentication**: When implementing `gh repo clone`, we proxy the call to the system's `git clone` command. To ensure it correctly authenticates against Gerrit via HTTP, the CLI injects the `-c http.cookiefile=...` parameter directly if a valid `GIT_COOKIES_PATH` (or `~/.gitcookies`) is found. `GIT_TERMINAL_PROMPT=0` and `-c credential.helper=` are also passed to prevent `git clone` from hanging in headless or test environments if authentication fails.
 
 *   **SSH Keys**: The Gerrit REST API for adding SSH keys (`POST /accounts/self/sshkeys`) requires the raw SSH public key text to be passed as a plain text string in the request body with `text/plain` content type, unlike GPG keys which use a JSON wrapper (`{"add": ["..."]}`). We use the `request_builder` method to send raw text.
 

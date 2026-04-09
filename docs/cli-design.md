@@ -142,6 +142,12 @@ This document tracks the mapping of GitHub CLI (`gh`) commands to Gerrit workflo
         *   `-L, --limit <int>`: Maximum number of items to fetch.
     *   `--help`: Show help for command
 *   `repo`
+    *   `repo clone`: Clone a Gerrit project using `git clone`.
+        *   `<repository>`: Repository/project to clone.
+        *   `[<directory>]`: Directory to clone into.
+        *   `--no-upstream`: Do not add an upstream remote when cloning a fork
+        *   `-u, --upstream-remote-name string`: Upstream remote name when cloning a fork (default "upstream")
+        *   `--help`: Show help for command
     *   `repo create`
         *   `<name>`: Create a new project.
     *   `repo delete`: Delete a project.
@@ -375,13 +381,6 @@ Gerrit "Projects" are equivalent to Repositories.
     *   `-t, --team name`: The name of the organization team to be granted access
     *   `-p, --template repository`: Make the new repository based on a template repository
     *   `--help`: Show help for command
-*   `repo clone`: Clone a Gerrit project using `git clone`.
-    *   `<repository>`: Repository/project to clone.
-    *   `[<directory>]`: Directory to clone into.
-    *   `--no-upstream`: Do not add an upstream remote when cloning a fork
-    *   `-u, --upstream-remote-name string`: Upstream remote name when cloning a fork (default "upstream")
-    *   `--help`: Show help for command
-*   `repo set-default`: Configure default repository for this directory.
     *   `-v, --view`: View the current default repository.
     *   `-u, --unset`: Unset the current default repository
     *   `--help`: Show help for command

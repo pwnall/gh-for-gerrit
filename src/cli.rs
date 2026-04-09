@@ -134,6 +134,26 @@ pub enum RepoCommands {
         #[arg(short = 'y', long)]
         yes: bool,
     },
+    /// Clone a Gerrit project using git clone
+    Clone {
+        /// Repository/project to clone
+        repository: String,
+
+        /// Directory to clone into
+        directory: Option<String>,
+
+        /// Do not add an upstream remote when cloning a fork
+        #[arg(long)]
+        no_upstream: bool,
+
+        /// Upstream remote name when cloning a fork
+        #[arg(short = 'u', long, default_value = "upstream")]
+        upstream_remote_name: String,
+
+        /// Additional git clone flags
+        #[arg(last = true)]
+        gitflags: Vec<String>,
+    },
     /// Create a new project
     Create {
         /// The name of the project
@@ -848,4 +868,65 @@ pub enum SshKeyCommands {
     },
     /// Lists SSH keys in your Gerrit account
     List,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_repo_clone_cli() {
+        let cmd = Cli::parse_from(&["gh-for-gerrit", "repo", "clone", "my-repo"]);
+        match cmd.command {
+            Commands::Repo {
+                repo_command:
+                    RepoCommands::Clone {
+                        repository,
+                        directory,
+                        no_upstream,
+                        upstream_remote_name,
+                        gitflags,
+                    },
+            } => {
+                assert_eq!(repository, "my-repo");
+                assert_eq!(directory, None);
+                assert_eq!(no_upstream, false);
+                assert_eq!(upstream_remote_name, "upstream");
+                assert!(gitflags.is_empty());
+            }
+            _ => panic!("Expected RepoCommands::Clone"),
+        }
+
+        let cmd = Cli::parse_from(&[
+            "gh-for-gerrit",
+            "repo",
+            "clone",
+            "my-repo",
+            "my-dir",
+            "--no-upstream",
+            "-u",
+            "origin",
+            "--",
+            "--depth=1",
+        ]);
+        match cmd.command {
+            Commands::Repo {
+                repo_command:
+                    RepoCommands::Clone {
+                        repository,
+                        directory,
+                        no_upstream,
+                        upstream_remote_name,
+                        gitflags,
+                    },
+            } => {
+                assert_eq!(repository, "my-repo");
+                assert_eq!(directory, Some("my-dir".to_string()));
+                assert_eq!(no_upstream, true);
+                assert_eq!(upstream_remote_name, "origin");
+                assert_eq!(gitflags, vec!["--depth=1"]);
+            }
+            _ => panic!("Expected RepoCommands::Clone"),
+        }
+    }
 }
