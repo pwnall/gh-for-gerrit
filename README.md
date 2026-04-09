@@ -48,6 +48,8 @@ See [docs/cli-design.md](docs/cli-design.md) for a detailed breakdown of which `
 *   `gh browse <id>` -> Open a Gerrit change in the web browser.
 *   `gh repo create <name>` -> Create a new Gerrit project.
 *   `gh repo list` -> List Gerrit projects.
+*   `gh repo archive [<name>]` -> Archive a project (set state to read-only).
+*   `gh repo unarchive [<name>]` -> Unarchive a project (set state to active).
 *   `gh repo view [<name>]` -> View project details (name inferred from git remote if omitted).
 *   `gh auth status` -> Check authentication status (GERRIT_USERNAME/GERRIT_PASSWORD env vars).
 
@@ -83,6 +85,8 @@ The codebase is structured to scale cleanly as more commands are added, with eac
 *   `src/main.rs`: The main entry point that wires the CLI parser to the command implementations.
 
 ### Important Architectural Discoveries
+*   **Project State (Archiving)**: Gerrit manages project lifecycle states (like archiving or unarchiving) via the `PUT /projects/{project-name}/config` REST endpoint. Setting `"state": "READ_ONLY"` effectively archives a project, while `"state": "ACTIVE"` unarchives it.
+*   **Project Name Inference**: The logic for inferring the current Gerrit project name from standard git remotes (handling schemes and `/a/` prefixes) is centralized in `src/commands/repo/mod.rs` as `get_current_project_from_git` and `extract_project_name`, allowing easy reuse across commands like `repo view`, `repo archive`, and `repo unarchive`.
 *   **Gerrit Checks vs Submit Requirements**: Gerrit 3.6+ utilizes Submit Requirements to define passing/failing state for a change rather than explicit CI "checks". Future commands mapping to check status (e.g., `pr checks`) should poll `/changes/{id}/detail?o=SUBMIT_REQUIREMENTS` and map `SATISFIED`/`UNSATISFIED` to `pass`/`fail` respectively, treating `NOT_APPLICABLE` and `OVERRIDDEN` as skipped/passing.
 *   **Polling vs Watching**: Since Gerrit does not provide a standard stream for CI checks out of the box, `gh pr checks --watch` is implemented as a simple polling loop using `tokio::time::sleep`.
 *   **Authenticated Endpoints**: The `GerritClient`'s request methods automatically prepend `/a/` to paths if authentication credentials are provided and the path doesn't already start with it. This allows command implementations to use standard unauthenticated endpoint paths (e.g., `/changes/{}/abandon`), while the client seamlessly handles authentication routing.

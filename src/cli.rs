@@ -45,6 +45,15 @@ pub enum Commands {
 
 #[derive(Subcommand)]
 pub enum RepoCommands {
+    /// Archive a project
+    Archive {
+        /// The repository to archive
+        repository: Option<String>,
+
+        /// Skip the confirmation prompt
+        #[arg(short = 'y', long)]
+        yes: bool,
+    },
     /// Create a new project
     Create {
         /// The name of the project
@@ -123,6 +132,15 @@ pub enum RepoCommands {
         /// Open a repository in the browser
         #[arg(short = 'w', long)]
         web: bool,
+    },
+    /// Unarchive a project
+    Unarchive {
+        /// The repository to unarchive
+        repository: Option<String>,
+
+        /// Skip the confirmation prompt
+        #[arg(short = 'y', long)]
+        yes: bool,
     },
 }
 

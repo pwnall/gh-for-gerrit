@@ -117,6 +117,14 @@ This document tracks the mapping of GitHub CLI (`gh`) commands to Gerrit workflo
 *   `repo`
     *   `repo create`
         *   `<name>`: Create a new project.
+    *   `repo archive`: Archive a project (Set state to read-only).
+        *   `[<repository>]`: The repository to archive.
+        *   `-y, --yes`: Skip the confirmation prompt
+        *   `--help`: Show help for command
+    *   `repo unarchive`: Unarchive a project (Set state to active).
+        *   `[<repository>]`: The repository to unarchive.
+        *   `-y, --yes`: Skip the confirmation prompt
+        *   `--help`: Show help for command
     *   `repo list`: List Gerrit projects.
         *   `-L, --limit <int>`: Maximum number of projects to list.
         *   `--archived`: Show only archived repositories
@@ -309,9 +317,6 @@ Gerrit "Projects" are equivalent to Repositories.
     *   `--no-upstream`: Do not add an upstream remote when cloning a fork
     *   `-u, --upstream-remote-name string`: Upstream remote name when cloning a fork (default "upstream")
     *   `--help`: Show help for command
-*   `repo archive`: Archive a project (Set state to read-only).
-    *   `-y, --yes`: Skip the confirmation prompt
-    *   `--help`: Show help for command
 *   `repo delete`: Delete a project.
     *   `--yes`: Confirm deletion without prompting.
     *   `--help`: Show help for command
@@ -348,9 +353,6 @@ Gerrit "Projects" are equivalent to Repositories.
     *   `-b, --branch <string>`: Branch to sync.
     *   `-s, --source <string>`: Source repository.
     *   `--force`: Hard reset the branch of the destination repository to match the source repository
-    *   `--help`: Show help for command
-*   `repo unarchive`: Unarchive a project (Set state to active).
-    *   `-y, --yes`: Skip the confirmation prompt
     *   `--help`: Show help for command
 
 ### Authentication (`auth`)
@@ -548,27 +550,6 @@ These commands relate to GitHub-specific features that do not have a direct equi
     *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
 *   `repo autolink`: Manage autolink references.
     *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
-    *   `--help`: Show help for command
-*   `repo deploy-key`: Manage deploy keys in a repository.
-    *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
-    *   `--help`: Show help for command
-*   `repo fork`: Create a fork of a repository (Gerrit operates on a centralized model).
-    *   `--clone`: Clone the fork
-    *   `--default-branch-only`: Only include the default branch in the fork
-    *   `--fork-name string`: Rename the forked repository
-    *   `--org string`: Create the fork in an organization
-    *   `--remote`: Add a git remote for the fork
-    *   `--remote-name string`: Specify the name for the new remote (default "origin")
-    *   `--help`: Show help for command
-*   `repo gitignore`: Manage gitignore templates.
-    *   `--help`: Show help for command
-*   `repo license`: Explore repository licenses.
-    *   `--help`: Show help for command
-*   `repo rename`: Rename a repository (Gerrit requires backend filesystem modifications).
-    *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
-    *   `-y, --yes`: Skip the confirmation prompt
-    *   `--help`: Show help for command
-EPO`: Select another repository using the [HOST/]OWNER/REPO format
     *   `--help`: Show help for command
 *   `repo deploy-key`: Manage deploy keys in a repository.
     *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format

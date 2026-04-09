@@ -2,62 +2,7 @@ use crate::cli::RepoCommands;
 use crate::client::GerritClient;
 use crate::models::ProjectInfo;
 use anyhow::{Context, Result};
-use std::process::Command;
-
-fn extract_project_name(url: &str) -> Result<String> {
-    let mut project = url;
-
-    // Handle http(s):// and ssh:// prefixes
-    if project.starts_with("http://")
-        || project.starts_with("https://")
-        || project.starts_with("ssh://")
-    {
-        if let Some(slash_idx) = project.find("://") {
-            let after_scheme = &project[slash_idx + 3..];
-            if let Some(path_slash_idx) = after_scheme.find('/') {
-                project = &after_scheme[path_slash_idx + 1..];
-            } else {
-                anyhow::bail!("Could not parse project name from URL: {}", url);
-            }
-        }
-    } else if let Some(colon_idx) = project.find(':') {
-        // Handle git@github.com:owner/repo.git style
-        project = &project[colon_idx + 1..];
-    } else {
-        anyhow::bail!("Could not parse project name from URL: {}", url);
-    }
-
-    if project.ends_with(".git") {
-        project = &project[..project.len() - 4];
-    }
-
-    // Sometimes URLs have a trailing slash
-    if project.ends_with('/') {
-        project = &project[..project.len() - 1];
-    }
-
-    // In Gerrit, the `/a/` prefix is used for authenticated REST/git operations.
-    // E.g. https://gerrit-review.googlesource.com/a/gerrit
-    if let Some(stripped) = project.strip_prefix("a/") {
-        project = stripped;
-    }
-
-    Ok(project.to_string())
-}
-
-fn get_current_project_from_git() -> Result<String> {
-    let output = Command::new("git")
-        .args(["config", "--get", "remote.origin.url"])
-        .output()
-        .context("Failed to execute git")?;
-
-    if !output.status.success() {
-        anyhow::bail!("Failed to get remote.origin.url from git config");
-    }
-
-    let url = String::from_utf8_lossy(&output.stdout).trim().to_string();
-    extract_project_name(&url)
-}
+use super::get_current_project_from_git;
 
 pub async fn execute(client: &GerritClient, cmd: &RepoCommands) -> Result<()> {
     let RepoCommands::View {
@@ -118,7 +63,7 @@ pub async fn execute(client: &GerritClient, cmd: &RepoCommands) -> Result<()> {
 
 #[cfg(test)]
 mod tests {
-    use super::*;
+    use super::super::extract_project_name;
 
     #[test]
     fn test_extract_project_name() {
