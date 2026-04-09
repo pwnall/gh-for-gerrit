@@ -46,6 +46,22 @@ This document tracks the mapping of GitHub CLI (`gh`) commands to Gerrit workflo
         *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
     *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
     *   `--help`: Show help for command
+    *   `pr merge`: Submit a change via the Gerrit REST API.
+        *   `<change>`: Merge a pull request on GitHub (for Gerrit, a change).
+        *   `-d, --delete-branch`: Delete the local and remote branch after merge.
+        *   `-m, --merge`: Merge the commits with the base branch (Submit in Gerrit).
+        *   `-r, --rebase`: Rebase the commits onto the base branch before submitting.
+        *   `-s, --squash`: Squash the commits into one commit and merge it into the base branch.
+        *   `--admin`: Use administrator privileges to merge a pull request that does not meet requirements
+        *   `-A, --author-email text`: Email text for merge commit author
+        *   `--auto`: Automatically merge only after necessary requirements are met
+        *   `-b, --body text`: Body text for the merge commit
+        *   `-F, --body-file file`: Read body text from file (use "-" to read from standard input)
+        *   `--disable-auto`: Disable auto-merge for this pull request
+        *   `--match-head-commit SHA`: Commit SHA that the pull request head must match to allow merge
+        *   `-t, --subject text`: Subject text for the merge commit
+        *   `--help`: Show help for command
+        *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
 *   `search`
     *   `search prs`
         *   `<query>`: Search using Gerrit's query syntax.
@@ -101,21 +117,6 @@ Gerrit treats "Changes" identically to Pull Requests.
     *   `-q, --jq expression`: Filter JSON output using a jq expression
     *   `--json fields`: Output JSON with the specified fields
     *   `-t, --template string`: Format JSON output using a Go template; see "gh help formatting"
-    *   `--help`: Show help for command
-    *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
-*   `pr merge`: Submit a change via the Gerrit REST API.
-    *   `-d, --delete-branch`: Delete the local and remote branch after merge.
-    *   `-m, --merge`: Merge the commits with the base branch (Submit in Gerrit).
-    *   `-r, --rebase`: Rebase the commits onto the base branch before submitting.
-    *   `-s, --squash`: Cherry-pick or squash the commit and submit.
-    *   `--admin`: Use administrator privileges to merge a pull request that does not meet requirements
-    *   `-A, --author-email text`: Email text for merge commit author
-    *   `--auto`: Automatically merge only after necessary requirements are met
-    *   `-b, --body text`: Body text for the merge commit
-    *   `-F, --body-file file`: Read body text from file (use "-" to read from standard input)
-    *   `--disable-auto`: Disable auto-merge for this pull request
-    *   `--match-head-commit SHA`: Commit SHA that the pull request head must match to allow merge
-    *   `-t, --subject text`: Subject text for the merge commit
     *   `--help`: Show help for command
     *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
 *   `pr ready`: Mark a WIP (Work In Progress) change as ready for review.

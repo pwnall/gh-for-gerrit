@@ -200,4 +200,57 @@ pub enum PrCommands {
         #[arg(short = 't', long)]
         title: Option<String>,
     },
+    /// Submit a change
+    Merge {
+        /// The change ID or number
+        change: String,
+
+        /// Delete the local and remote branch after merge
+        #[arg(short = 'd', long)]
+        delete_branch: bool,
+
+        /// Merge the commits with the base branch
+        #[arg(short = 'm', long, conflicts_with_all = ["rebase", "squash"])]
+        merge: bool,
+
+        /// Rebase the commits onto the base branch
+        #[arg(short = 'r', long, conflicts_with_all = ["merge", "squash"])]
+        rebase: bool,
+
+        /// Squash the commits into one commit and merge it into the base branch
+        #[arg(short = 's', long, conflicts_with_all = ["merge", "rebase"])]
+        squash: bool,
+
+        /// Use administrator privileges to merge a pull request that does not meet requirements
+        #[arg(long)]
+        admin: bool,
+
+        /// Email text for merge commit author
+        #[arg(short = 'A', long)]
+        author_email: Option<String>,
+
+        /// Automatically merge only after necessary requirements are met
+        #[arg(long)]
+        auto: bool,
+
+        /// Body text for the merge commit
+        #[arg(short = 'b', long)]
+        body: Option<String>,
+
+        /// Read body text from file (use "-" to read from standard input)
+        #[arg(short = 'F', long, name = "body-file", conflicts_with = "body")]
+        body_file: Option<String>,
+
+        /// Disable auto-merge for this pull request
+        #[arg(long)]
+        disable_auto: bool,
+
+        /// Commit SHA that the pull request head must match to allow merge
+        #[arg(long)]
+        match_head_commit: Option<String>,
+
+        /// Subject text for the merge commit
+        #[arg(short = 't', long)]
+        subject: Option<String>,
+    },
 }

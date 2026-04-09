@@ -2,6 +2,7 @@ pub mod checkout;
 pub mod diff;
 pub mod edit;
 pub mod list;
+pub mod merge;
 pub mod review;
 pub mod view;
 
@@ -13,6 +14,39 @@ pub async fn execute(client: &GerritClient, cmd: &PrCommands) -> Result<()> {
     match cmd {
         PrCommands::List { limit } => list::execute(client, *limit).await,
         PrCommands::View { change } => view::execute(client, change).await,
+        PrCommands::Merge {
+            change,
+            delete_branch,
+            merge,
+            rebase,
+            squash,
+            admin,
+            author_email,
+            auto,
+            body,
+            body_file,
+            disable_auto,
+            match_head_commit,
+            subject,
+        } => {
+            merge::execute(
+                client,
+                change,
+                *delete_branch,
+                *merge,
+                *rebase,
+                *squash,
+                *admin,
+                author_email.clone(),
+                *auto,
+                body.clone(),
+                body_file.clone(),
+                *disable_auto,
+                match_head_commit.clone(),
+                subject.clone(),
+            )
+            .await
+        }
         PrCommands::Diff {
             change,
             color,
