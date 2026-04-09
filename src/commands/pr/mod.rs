@@ -1,6 +1,7 @@
-pub mod checks;
 pub mod checkout;
+pub mod checks;
 pub mod close;
+pub mod comment;
 pub mod diff;
 pub mod edit;
 pub mod list;
@@ -26,7 +27,10 @@ pub async fn execute(client: &GerritClient, cmd: &PrCommands) -> Result<()> {
             required,
             web,
         } => {
-            checks::execute(client, change, *watch, *fail_fast, *interval, *required, *web).await
+            checks::execute(
+                client, change, *watch, *fail_fast, *interval, *required, *web,
+            )
+            .await
         }
         PrCommands::View { change } => view::execute(client, change).await,
         PrCommands::Ready { change, undo } => ready::execute(client, change, *undo).await,
@@ -35,6 +39,31 @@ pub async fn execute(client: &GerritClient, cmd: &PrCommands) -> Result<()> {
             comment,
             delete_branch,
         } => close::execute(client, change, comment.clone(), *delete_branch).await,
+        PrCommands::Comment {
+            change,
+            body,
+            body_file,
+            create_if_none,
+            delete_last,
+            edit_last,
+            editor,
+            web,
+            yes,
+        } => {
+            comment::execute(
+                client,
+                change,
+                body.clone(),
+                body_file.clone(),
+                *create_if_none,
+                *delete_last,
+                *edit_last,
+                *editor,
+                *web,
+                *yes,
+            )
+            .await
+        }
         PrCommands::Merge {
             change,
             delete_branch,

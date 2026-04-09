@@ -1,6 +1,6 @@
 use crate::client::GerritClient;
 use crate::models::{ChangeDetail, SubmitRequirementResultInfo};
-use anyhow::{bail, Result};
+use anyhow::{Result, bail};
 use std::time::Duration;
 use tokio::time::sleep;
 
@@ -26,8 +26,11 @@ pub fn format_checks(reqs: &[SubmitRequirementResultInfo]) -> (String, usize, us
     } else {
         output.push_str("All checks were successful\n");
     }
-    
-    output.push_str(&format!("{} failing, {} successful, 0 skipped, {} pending\n\n", failing, passing, pending));
+
+    output.push_str(&format!(
+        "{} failing, {} successful, 0 skipped, {} pending\n\n",
+        failing, passing, pending
+    ));
 
     for req in reqs {
         let symbol = match req.status.as_str() {
@@ -36,7 +39,7 @@ pub fn format_checks(reqs: &[SubmitRequirementResultInfo]) -> (String, usize, us
             "UNSATISFIED" => "X",
             _ => "?",
         };
-        
+
         let status_text = match req.status.as_str() {
             "SATISFIED" => "pass",
             "UNSATISFIED" => "fail",
@@ -112,8 +115,14 @@ mod tests {
     #[test]
     fn test_format_checks_all_pass() {
         let reqs = vec![
-            SubmitRequirementResultInfo { name: "Code-Review".to_string(), status: "SATISFIED".to_string() },
-            SubmitRequirementResultInfo { name: "Verified".to_string(), status: "SATISFIED".to_string() },
+            SubmitRequirementResultInfo {
+                name: "Code-Review".to_string(),
+                status: "SATISFIED".to_string(),
+            },
+            SubmitRequirementResultInfo {
+                name: "Verified".to_string(),
+                status: "SATISFIED".to_string(),
+            },
         ];
         let (output, passing, failing, pending) = format_checks(&reqs);
         assert_eq!(passing, 2);
@@ -127,8 +136,14 @@ mod tests {
     #[test]
     fn test_format_checks_with_failures() {
         let reqs = vec![
-            SubmitRequirementResultInfo { name: "Code-Review".to_string(), status: "UNSATISFIED".to_string() },
-            SubmitRequirementResultInfo { name: "Verified".to_string(), status: "SATISFIED".to_string() },
+            SubmitRequirementResultInfo {
+                name: "Code-Review".to_string(),
+                status: "UNSATISFIED".to_string(),
+            },
+            SubmitRequirementResultInfo {
+                name: "Verified".to_string(),
+                status: "SATISFIED".to_string(),
+            },
         ];
         let (output, passing, failing, pending) = format_checks(&reqs);
         assert_eq!(passing, 1);
@@ -142,9 +157,10 @@ mod tests {
 
     #[test]
     fn test_format_checks_with_pending() {
-        let reqs = vec![
-            SubmitRequirementResultInfo { name: "Code-Review".to_string(), status: "PENDING".to_string() },
-        ];
+        let reqs = vec![SubmitRequirementResultInfo {
+            name: "Code-Review".to_string(),
+            status: "PENDING".to_string(),
+        }];
         let (output, passing, failing, pending) = format_checks(&reqs);
         assert_eq!(passing, 0);
         assert_eq!(failing, 0);

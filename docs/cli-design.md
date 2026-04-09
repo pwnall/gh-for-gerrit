@@ -44,6 +44,17 @@ This document tracks the mapping of GitHub CLI (`gh`) commands to Gerrit workflo
         *   `-r, --request-changes`: Map to `Code-Review-1` or `Code-Review-2`.
         *   `--help`: Show help for command
         *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
+    *   `pr comment`: Add a comment to a change.
+        *   `-b, --body <text>`: The comment body text.
+        *   `-w, --web`: Open the web browser to write the comment.
+        *   `-F, --body-file file`: Read body text from file (use "-" to read from standard input)
+        *   `--create-if-none`: Create a new comment if no comments are found. Can be used only with --edit-last
+        *   `--delete-last`: Delete the last comment of the current user
+        *   `--edit-last`: Edit the last comment of the current user
+        *   `-e, --editor`: Skip prompts and open the text editor to write the body in
+        *   `--yes`: Skip the delete confirmation prompt when --delete-last is provided
+        *   `--help`: Show help for command
+        *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
     *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
     *   `--help`: Show help for command
     *   `pr status`: Show status of relevant open changes.
@@ -156,17 +167,6 @@ Gerrit treats "Changes" identically to Pull Requests.
     *   `-p, --project title`: Add the pull request to projects by title
     *   `--recover string`: Recover input from a failed run of create
     *   `-T, --template file`: Template file to use as starting body text
-    *   `--help`: Show help for command
-    *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
-*   `pr comment`: Add a comment to a change.
-    *   `-b, --body <text>`: The comment body text.
-    *   `-w, --web`: Open the web browser to write the comment.
-    *   `-F, --body-file file`: Read body text from file (use "-" to read from standard input)
-    *   `--create-if-none`: Create a new comment if no comments are found. Can be used only with --edit-last
-    *   `--delete-last`: Delete the last comment of the current user
-    *   `--edit-last`: Edit the last comment of the current user
-    *   `-e, --editor`: Skip prompts and open the text editor to write the body in
-    *   `--yes`: Skip the delete confirmation prompt when --delete-last is provided
     *   `--help`: Show help for command
     *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
 *   `pr reopen`: Restore an abandoned change.

@@ -32,6 +32,7 @@ See [docs/cli-design.md](docs/cli-design.md) for a detailed breakdown of which `
 *   `gh pr view <id>` -> View change details.
 *   `gh pr checkout <id>` -> Check out a change in git.
 *   `gh pr review <id>` -> Add a review/vote to a change.
+*   `gh pr comment <id>` -> Add a comment to a change.
 *   `gh pr edit <id>` -> Edit a change's metadata (title, body, reviewers, assignees, labels/hashtags).
 *   `gh pr ready <id>` -> Mark a WIP (Work In Progress) change as ready for review.
 *   `gh pr close <id>` -> Abandon a change.

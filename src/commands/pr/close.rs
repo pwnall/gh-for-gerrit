@@ -19,7 +19,7 @@ pub async fn execute(
     if let Some(msg) = comment {
         payload.insert("message".to_string(), json!(msg));
     }
-    
+
     let response: serde_json::Value = client
         .post_json(&endpoint, json!(payload))
         .await

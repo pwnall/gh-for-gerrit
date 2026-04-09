@@ -187,6 +187,43 @@ pub enum PrCommands {
         #[arg(short = 'w', long)]
         web: bool,
     },
+    /// Add a comment to a change
+    Comment {
+        /// The change ID or number
+        change: String,
+
+        /// The comment body text
+        #[arg(short = 'b', long)]
+        body: Option<String>,
+
+        /// Read body text from file (use "-" to read from standard input)
+        #[arg(short = 'F', long, name = "body-file", conflicts_with = "body")]
+        body_file: Option<String>,
+
+        /// Create a new comment if no comments are found. Can be used only with --edit-last
+        #[arg(long, requires = "edit_last")]
+        create_if_none: bool,
+
+        /// Delete the last comment of the current user
+        #[arg(long)]
+        delete_last: bool,
+
+        /// Edit the last comment of the current user
+        #[arg(long)]
+        edit_last: bool,
+
+        /// Skip prompts and open the text editor to write the body in
+        #[arg(short = 'e', long)]
+        editor: bool,
+
+        /// Open the web browser to write the comment
+        #[arg(short = 'w', long)]
+        web: bool,
+
+        /// Skip the delete confirmation prompt when --delete-last is provided
+        #[arg(long, requires = "delete_last")]
+        yes: bool,
+    },
     /// Abandon a change
     Close {
         /// The change ID or number

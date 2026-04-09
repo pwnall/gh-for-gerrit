@@ -28,7 +28,15 @@ fn test_pr_close_with_comment_integration_not_found() {
 
     let output = Command::new(binary_path)
         .env("GIT_COOKIES_PATH", &container.cookies_path)
-        .args(&["--host", &host, "pr", "close", "99999", "-c", "Closing this"])
+        .args(&[
+            "--host",
+            &host,
+            "pr",
+            "close",
+            "99999",
+            "-c",
+            "Closing this",
+        ])
         .output()
         .expect("Failed to execute gh-for-gerrit");
 
