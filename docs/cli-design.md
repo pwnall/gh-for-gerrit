@@ -9,6 +9,30 @@ This document tracks the mapping of GitHub CLI (`gh`) commands to Gerrit workflo
         *   `-L, --limit <int>`: Maximum number of items to fetch.
     *   `pr view`
         *   `<change>`: View change details by number.
+*   `pr create`: Create a pull request.
+    *   `-a, --assignee <login>`: Assign the change.
+    *   `-B, --base <branch>`: Target branch.
+    *   `-b, --body <string>`: Commit message body.
+    *   `-d, --draft`: Mark change as WIP/Draft (`%wip`).
+    *   `-H, --head <branch>`: Source branch or topic.
+    *   `-l, --label <name>`: Add labels (like `Code-Review+1`).
+    *   `-r, --reviewer <handle>`: Request reviewers.
+    *   `-t, --title <string>`: Commit message title.
+    *   `-w, --web`: Open the web browser to create a change.
+    *   `-F, --body-file file`: Read body text from file (use "-" to read from standard input)
+    *   `--dry-run`: Print details instead of creating the PR. May still push git changes.
+    *   `-e, --editor`: Skip prompts and open the text editor to write the title and body in. The first line is the title and the remaining text is the body.
+    *   `-f, --fill`: Use commit info for title and body
+    *   `--fill-first`: Use first commit info for title and body
+    *   `--fill-verbose`: Use commits msg+body for description
+    *   `-m, --milestone name`: Add the pull request to a milestone by name
+    *   `--no-maintainer-edit`: Disable maintainer's ability to modify pull request
+    *   `-p, --project title`: Add the pull request to projects by title
+    *   `--recover string`: Recover input from a failed run of create
+    *   `-T, --template file`: Template file to use as starting body text
+    *   `--help`: Show help for command
+    *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
+
     *   `pr edit`: Edit a change's metadata.
         *   `<change>`: Edit change by number.
         *   `--add-assignee <login>`: Add assigned users by their login.
@@ -225,30 +249,6 @@ Gerrit treats "Changes" identically to Pull Requests.
     *   `-t, --template string`: Format JSON output using a Go template; see "gh help formatting"
     *   `--help`: Show help for command
     *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
-*   `pr create`: Create a pull request.
-    *   `-a, --assignee <login>`: Assign the change.
-    *   `-B, --base <branch>`: Target branch.
-    *   `-b, --body <string>`: Commit message body.
-    *   `-d, --draft`: Mark change as WIP/Draft (`%wip`).
-    *   `-H, --head <branch>`: Source branch or topic.
-    *   `-l, --label <name>`: Add labels (like `Code-Review+1`).
-    *   `-r, --reviewer <handle>`: Request reviewers.
-    *   `-t, --title <string>`: Commit message title.
-    *   `-w, --web`: Open the web browser to create a change.
-    *   `-F, --body-file file`: Read body text from file (use "-" to read from standard input)
-    *   `--dry-run`: Print details instead of creating the PR. May still push git changes.
-    *   `-e, --editor`: Skip prompts and open the text editor to write the title and body in. The first line is the title and the remaining text is the body.
-    *   `-f, --fill`: Use commit info for title and body
-    *   `--fill-first`: Use first commit info for title and body
-    *   `--fill-verbose`: Use commits msg+body for description
-    *   `-m, --milestone name`: Add the pull request to a milestone by name
-    *   `--no-maintainer-edit`: Disable maintainer's ability to modify pull request
-    *   `-p, --project title`: Add the pull request to projects by title
-    *   `--recover string`: Recover input from a failed run of create
-    *   `-T, --template file`: Template file to use as starting body text
-    *   `--help`: Show help for command
-    *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
-
 ### Search (`search`)
 *   `search prs`: Search for changes.
     *   `--assignee <string>`: Filter by assignee.

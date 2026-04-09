@@ -34,11 +34,14 @@ pub async fn execute(
     }
 
     let mut body = serde_json::Map::new();
-    body.insert("commit_message".to_string(), json!(format!("Create/Update label {}", name)));
+    body.insert(
+        "commit_message".to_string(),
+        json!(format!("Create/Update label {}", name)),
+    );
     if let Some(desc) = description {
         body.insert("description".to_string(), json!(desc));
     }
-    
+
     // Gerrit requires 'values' for new labels
     let mut values = serde_json::Map::new();
     values.insert(" 0".to_string(), json!("No score"));
@@ -46,7 +49,9 @@ pub async fn execute(
     values.insert("+1".to_string(), json!("Approved"));
     body.insert("values".to_string(), json!(values));
 
-    let _res: serde_json::Value = client.put_json(&path, serde_json::Value::Object(body)).await
+    let _res: serde_json::Value = client
+        .put_json(&path, serde_json::Value::Object(body))
+        .await
         .context("Failed to create/update label")?;
 
     println!("✓ Created label {} in {}", name, project);

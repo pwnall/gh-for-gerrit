@@ -5,7 +5,12 @@ use anyhow::Result;
 use std::collections::HashSet;
 use urlencoding::encode;
 
-pub async fn execute(client: &GerritClient, source_repository: &str, force: bool, repo: &Option<String>) -> Result<()> {
+pub async fn execute(
+    client: &GerritClient,
+    source_repository: &str,
+    force: bool,
+    repo: &Option<String>,
+) -> Result<()> {
     let dest_repo = if let Some(r) = repo {
         r.clone()
     } else {
@@ -23,7 +28,8 @@ pub async fn execute(client: &GerritClient, source_repository: &str, force: bool
         .fetch_json(&format!("/projects/{}/labels/", encoded_dest))
         .await?;
 
-    let dest_label_names: HashSet<String> = dest_labels.into_iter().filter_map(|l| l.name).collect();
+    let dest_label_names: HashSet<String> =
+        dest_labels.into_iter().filter_map(|l| l.name).collect();
 
     for info in source_labels {
         let name = info.name.clone().unwrap_or_default();
@@ -46,7 +52,8 @@ pub async fn execute(client: &GerritClient, source_repository: &str, force: bool
             copy_all_scores_if_no_change: info.copy_all_scores_if_no_change,
             copy_all_scores_if_no_code_change: info.copy_all_scores_if_no_code_change,
             copy_all_scores_on_trivial_rebase: info.copy_all_scores_on_trivial_rebase,
-            copy_all_scores_on_merge_first_parent_update: info.copy_all_scores_on_merge_first_parent_update,
+            copy_all_scores_on_merge_first_parent_update: info
+                .copy_all_scores_on_merge_first_parent_update,
             copy_values: info.copy_values.clone(),
             allow_post_submit: info.allow_post_submit,
             ignore_self_approval: info.ignore_self_approval,
@@ -54,7 +61,10 @@ pub async fn execute(client: &GerritClient, source_repository: &str, force: bool
         };
 
         client
-            .put_json::<LabelDefinitionInfo>(&format!("/projects/{}/labels/{}", encoded_dest, encode(&name)), serde_json::to_value(input)?)
+            .put_json::<LabelDefinitionInfo>(
+                &format!("/projects/{}/labels/{}", encoded_dest, encode(&name)),
+                serde_json::to_value(input)?,
+            )
             .await?;
         println!("Cloned label '{}'", name);
     }

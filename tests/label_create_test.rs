@@ -21,16 +21,26 @@ fn test_label_create_integration() {
     let create_label = Command::new(binary_path)
         .env("GIT_COOKIES_PATH", &container.cookies_path)
         .args(&[
-            "--host", &host,
-            "label", "create", "My-Test-Label",
-            "--description", "This is a test label",
-            "--color", "ff0000",
-            "-R", "test-label-repo",
+            "--host",
+            &host,
+            "label",
+            "create",
+            "My-Test-Label",
+            "--description",
+            "This is a test label",
+            "--color",
+            "ff0000",
+            "-R",
+            "test-label-repo",
         ])
         .output()
         .expect("Failed to execute label create");
-    assert!(create_label.status.success(), "Label create failed: {}", String::from_utf8_lossy(&create_label.stderr));
-    
+    assert!(
+        create_label.status.success(),
+        "Label create failed: {}",
+        String::from_utf8_lossy(&create_label.stderr)
+    );
+
     let stdout = String::from_utf8_lossy(&create_label.stdout);
     assert!(stdout.contains("Created label My-Test-Label in test-label-repo"));
 
@@ -38,10 +48,15 @@ fn test_label_create_integration() {
     let create_label_duplicate = Command::new(binary_path)
         .env("GIT_COOKIES_PATH", &container.cookies_path)
         .args(&[
-            "--host", &host,
-            "label", "create", "My-Test-Label",
-            "--description", "This is a test label",
-            "-R", "test-label-repo",
+            "--host",
+            &host,
+            "label",
+            "create",
+            "My-Test-Label",
+            "--description",
+            "This is a test label",
+            "-R",
+            "test-label-repo",
         ])
         .output()
         .expect("Failed to execute label create duplicate");
@@ -53,15 +68,23 @@ fn test_label_create_integration() {
     let create_label_force = Command::new(binary_path)
         .env("GIT_COOKIES_PATH", &container.cookies_path)
         .args(&[
-            "--host", &host,
-            "label", "create", "My-Test-Label",
-            "--description", "Updated description",
+            "--host",
+            &host,
+            "label",
+            "create",
+            "My-Test-Label",
+            "--description",
+            "Updated description",
             "--force",
-            "-R", "test-label-repo",
+            "-R",
+            "test-label-repo",
         ])
         .output()
         .expect("Failed to execute label create force");
-    assert!(create_label_force.status.success(), "Label create force failed");
+    assert!(
+        create_label_force.status.success(),
+        "Label create force failed"
+    );
     let stdout_force = String::from_utf8_lossy(&create_label_force.stdout);
     assert!(stdout_force.contains("Created label My-Test-Label in test-label-repo"));
 }

@@ -29,6 +29,7 @@ See [docs/cli-design.md](docs/cli-design.md) for a detailed breakdown of which `
 ## Implemented Features
 
 *   `gh pr list` -> List open changes.
+*   `gh pr create` -> Create a new change.
 *   `gh pr view <id>` -> View change details.
 *   `gh pr checkout <id>` -> Check out a change in git.
 *   `gh pr review <id>` -> Add a review/vote to a change.
@@ -91,6 +92,7 @@ The codebase is structured to scale cleanly as more commands are added, with eac
 *   `src/main.rs`: The main entry point that wires the CLI parser to the command implementations.
 
 ### Important Architectural Discoveries
+*   **Change Creation via API**: While GitHub CLI allows creating pull requests directly from an uploaded branch using `gh pr create`, doing so on Gerrit natively relies on `git push`. Creating a change via the Gerrit REST API (`POST /changes/`) inherently creates an empty change (without uploading a tree), which requires subsequent API calls or manual git pushes to populate with files. We emulate `pr create` by using the `POST /changes/` endpoint to create a change draft.
 *   **Project State (Archiving)**: Gerrit manages project lifecycle states (like archiving or unarchiving) via the `PUT /projects/{project-name}/config` REST endpoint. Setting `"state": "READ_ONLY"` effectively archives a project, while `"state": "ACTIVE"` unarchives it.
 *   **Project Name Inference**: The logic for inferring the current Gerrit project name from standard git remotes (handling schemes and `/a/` prefixes) is centralized in `src/commands/repo/mod.rs` as `get_current_project_from_git` and `extract_project_name`, allowing easy reuse across commands like `repo view`, `repo archive`, and `repo unarchive`.
 *   **Gerrit Checks vs Submit Requirements**: Gerrit 3.6+ utilizes Submit Requirements to define passing/failing state for a change rather than explicit CI "checks". Future commands mapping to check status (e.g., `pr checks`) should poll `/changes/{id}/detail?o=SUBMIT_REQUIREMENTS` and map `SATISFIED`/`UNSATISFIED` to `pass`/`fail` respectively, treating `NOT_APPLICABLE` and `OVERRIDDEN` as skipped/passing.

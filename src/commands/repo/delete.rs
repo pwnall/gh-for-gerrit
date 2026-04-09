@@ -16,7 +16,7 @@ pub async fn execute(client: &GerritClient, repository: &Option<String>, yes: bo
 
     if !yes {
         println!("? Type {} to confirm deletion: ", repo_name);
-        
+
         // Ensure prompt is displayed
         use std::io::Write;
         std::io::stdout().flush()?;
@@ -30,8 +30,8 @@ pub async fn execute(client: &GerritClient, repository: &Option<String>, yes: bo
     }
 
     let path = generate_delete_path(&repo_name);
-    
-    // We expect an empty response or possibly 204 No Content. 
+
+    // We expect an empty response or possibly 204 No Content.
     // delete_json attempts to parse the response, but it returns Ok(null) if empty.
     let _: serde_json::Value = client.delete_json(&path).await?;
 
@@ -47,6 +47,9 @@ mod tests {
     #[test]
     fn test_generate_delete_path() {
         assert_eq!(generate_delete_path("my-repo"), "/projects/my-repo");
-        assert_eq!(generate_delete_path("owner/my-repo"), "/projects/owner%2Fmy-repo");
+        assert_eq!(
+            generate_delete_path("owner/my-repo"),
+            "/projects/owner%2Fmy-repo"
+        );
     }
 }

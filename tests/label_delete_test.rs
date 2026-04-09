@@ -21,9 +21,13 @@ fn test_label_delete_integration() {
     let create_label = Command::new(binary_path)
         .env("GIT_COOKIES_PATH", &container.cookies_path)
         .args(&[
-            "--host", &host,
-            "label", "create", "My-Delete-Label",
-            "-R", "test-label-delete-repo",
+            "--host",
+            &host,
+            "label",
+            "create",
+            "My-Delete-Label",
+            "-R",
+            "test-label-delete-repo",
         ])
         .output()
         .expect("Failed to execute label create");
@@ -33,17 +37,25 @@ fn test_label_delete_integration() {
     let delete_label = Command::new(binary_path)
         .env("GIT_COOKIES_PATH", &container.cookies_path)
         .args(&[
-            "--host", &host,
-            "label", "delete", "My-Delete-Label",
+            "--host",
+            &host,
+            "label",
+            "delete",
+            "My-Delete-Label",
             "--yes",
-            "-R", "test-label-delete-repo",
+            "-R",
+            "test-label-delete-repo",
         ])
         .output()
         .expect("Failed to execute label delete");
-    
+
     let stderr = String::from_utf8_lossy(&delete_label.stderr);
-    assert!(delete_label.status.success(), "Label delete failed: {}", stderr);
-    
+    assert!(
+        delete_label.status.success(),
+        "Label delete failed: {}",
+        stderr
+    );
+
     let stdout = String::from_utf8_lossy(&delete_label.stdout);
     assert!(stdout.contains("Deleted label My-Delete-Label from test-label-delete-repo"));
 
@@ -51,13 +63,20 @@ fn test_label_delete_integration() {
     let delete_label_again = Command::new(binary_path)
         .env("GIT_COOKIES_PATH", &container.cookies_path)
         .args(&[
-            "--host", &host,
-            "label", "delete", "My-Delete-Label",
+            "--host",
+            &host,
+            "label",
+            "delete",
+            "My-Delete-Label",
             "--yes",
-            "-R", "test-label-delete-repo",
+            "-R",
+            "test-label-delete-repo",
         ])
         .output()
         .expect("Failed to execute label delete again");
-    
-    assert!(!delete_label_again.status.success(), "Deleting non-existent label should fail");
+
+    assert!(
+        !delete_label_again.status.success(),
+        "Deleting non-existent label should fail"
+    );
 }

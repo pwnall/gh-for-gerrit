@@ -20,8 +20,11 @@ pub async fn execute(
     let path = generate_edit_path(&project, name);
 
     let mut body = serde_json::Map::new();
-    body.insert("commit_message".to_string(), json!(format!("Edit label {}", name)));
-    
+    body.insert(
+        "commit_message".to_string(),
+        json!(format!("Edit label {}", name)),
+    );
+
     let mut updated = false;
 
     if let Some(desc) = description {
@@ -39,7 +42,9 @@ pub async fn execute(
         return Ok(());
     }
 
-    let _res: serde_json::Value = client.put_json(&path, serde_json::Value::Object(body)).await
+    let _res: serde_json::Value = client
+        .put_json(&path, serde_json::Value::Object(body))
+        .await
         .context("Failed to edit label")?;
 
     let final_name = new_name.as_deref().unwrap_or(name);

@@ -21,12 +21,23 @@ fn test_repo_delete_integration() {
     // Test delete with --yes
     let delete_output = Command::new(binary_path)
         .env("GIT_COOKIES_PATH", &container.cookies_path)
-        .args(&["--host", &host, "repo", "delete", "test-delete-repo", "--yes"])
+        .args(&[
+            "--host",
+            &host,
+            "repo",
+            "delete",
+            "test-delete-repo",
+            "--yes",
+        ])
         .output()
         .expect("Failed to execute gh-for-gerrit delete");
 
     let stderr = String::from_utf8_lossy(&delete_output.stderr);
-    assert!(delete_output.status.success(), "Failed to delete project: {}", stderr);
+    assert!(
+        delete_output.status.success(),
+        "Failed to delete project: {}",
+        stderr
+    );
     let stdout = String::from_utf8_lossy(&delete_output.stdout);
     assert!(stdout.contains("Deleted repository test-delete-repo"));
 }

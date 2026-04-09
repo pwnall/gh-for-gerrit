@@ -2,6 +2,7 @@ pub mod checkout;
 pub mod checks;
 pub mod close;
 pub mod comment;
+pub mod create;
 pub mod diff;
 pub mod edit;
 pub mod list;
@@ -20,6 +21,55 @@ use anyhow::Result;
 
 pub async fn execute(client: &GerritClient, cmd: &PrCommands) -> Result<()> {
     match cmd {
+        PrCommands::Create {
+            assignee,
+            base,
+            body,
+            body_file,
+            draft,
+            dry_run,
+            editor,
+            fill,
+            fill_first,
+            fill_verbose,
+            head,
+            label,
+            milestone,
+            no_maintainer_edit,
+            project,
+            recover,
+            reviewer,
+            template,
+            title,
+            web,
+            repo,
+        } => {
+            create::execute(
+                client,
+                assignee,
+                base,
+                body,
+                body_file,
+                *draft,
+                *dry_run,
+                *editor,
+                *fill,
+                *fill_first,
+                *fill_verbose,
+                head,
+                label,
+                milestone,
+                *no_maintainer_edit,
+                project,
+                recover,
+                reviewer,
+                template,
+                title,
+                *web,
+                repo,
+            )
+            .await
+        }
         PrCommands::Status { conflict_status } => status::execute(client, *conflict_status).await,
         PrCommands::List { limit } => list::execute(client, *limit).await,
         PrCommands::Checks {

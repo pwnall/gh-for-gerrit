@@ -135,3 +135,39 @@ pub struct LabelDefinitionInput {
     pub ignore_self_approval: Option<bool>,
     pub description: Option<String>,
 }
+
+#[derive(Debug, Serialize)]
+pub struct ChangeInput {
+    pub project: String,
+    pub branch: String,
+    pub subject: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub topic: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub is_private: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub work_in_progress: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub base_change: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub base_commit: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub new_branch: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub merge: Option<MergeInput>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub author: Option<AccountInput>,
+}
+
+#[derive(Debug, Serialize)]
+pub struct MergeInput {
+    pub source: String,
+}
+
+#[derive(Debug, Serialize)]
+pub struct AccountInput {
+    pub name: Option<String>,
+    pub email: Option<String>,
+}

@@ -273,6 +273,92 @@ pub enum SearchCommands {
 
 #[derive(Subcommand)]
 pub enum PrCommands {
+    /// Create a pull request
+    Create {
+        /// Assign people by their login. Use "@me" to self-assign.
+        #[arg(short = 'a', long, value_delimiter = ',')]
+        assignee: Vec<String>,
+
+        /// The branch into which you want your code merged
+        #[arg(short = 'B', long)]
+        base: Option<String>,
+
+        /// Body for the pull request
+        #[arg(short = 'b', long)]
+        body: Option<String>,
+
+        /// Read body text from file (use "-" to read from standard input)
+        #[arg(short = 'F', long, name = "body-file", conflicts_with = "body")]
+        body_file: Option<String>,
+
+        /// Mark pull request as a draft
+        #[arg(short = 'd', long)]
+        draft: bool,
+
+        /// Print details instead of creating the PR. May still push git changes.
+        #[arg(long)]
+        dry_run: bool,
+
+        /// Skip prompts and open the text editor to write the title and body in
+        #[arg(short = 'e', long)]
+        editor: bool,
+
+        /// Use commit info for title and body
+        #[arg(short = 'f', long)]
+        fill: bool,
+
+        /// Use first commit info for title and body
+        #[arg(long)]
+        fill_first: bool,
+
+        /// Use commits msg+body for description
+        #[arg(long)]
+        fill_verbose: bool,
+
+        /// The branch that contains commits for your pull request
+        #[arg(short = 'H', long)]
+        head: Option<String>,
+
+        /// Add labels by name
+        #[arg(short = 'l', long, value_delimiter = ',')]
+        label: Vec<String>,
+
+        /// Add the pull request to a milestone by name
+        #[arg(short = 'm', long)]
+        milestone: Option<String>,
+
+        /// Disable maintainer's ability to modify pull request
+        #[arg(long)]
+        no_maintainer_edit: bool,
+
+        /// Add the pull request to projects by title
+        #[arg(short = 'p', long)]
+        project: Option<String>,
+
+        /// Recover input from a failed run of create
+        #[arg(long)]
+        recover: Option<String>,
+
+        /// Request reviews from people or teams by their handle
+        #[arg(short = 'r', long, value_delimiter = ',')]
+        reviewer: Vec<String>,
+
+        /// Template file to use as starting body text
+        #[arg(short = 'T', long)]
+        template: Option<String>,
+
+        /// Title for the pull request
+        #[arg(short = 't', long)]
+        title: Option<String>,
+
+        /// Open the web browser to create a pull request
+        #[arg(short = 'w', long)]
+        web: bool,
+
+        /// Select another repository using the [HOST/]OWNER/REPO format
+        #[arg(short = 'R', long)]
+        repo: Option<String>,
+    },
     /// List open changes
     List {
         /// Number of changes to list
