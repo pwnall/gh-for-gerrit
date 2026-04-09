@@ -1,7 +1,7 @@
+use super::get_current_project_from_git;
 use crate::cli::RepoCommands;
 use crate::client::GerritClient;
 use anyhow::{Context, Result};
-use super::get_current_project_from_git;
 
 pub async fn execute(client: &GerritClient, cmd: &RepoCommands) -> Result<()> {
     let RepoCommands::Unarchive { repository, yes } = cmd else {
@@ -30,7 +30,7 @@ pub async fn execute(client: &GerritClient, cmd: &RepoCommands) -> Result<()> {
 
     let encoded_project = urlencoding::encode(&project_name);
     let path = format!("/projects/{}/config", encoded_project);
-    
+
     let payload = serde_json::json!({
         "state": "ACTIVE"
     });

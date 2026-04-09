@@ -33,7 +33,10 @@ fn test_repo_unarchive_integration() {
         .args(&["--host", &host, "repo", "unarchive", repo_name, "--yes"])
         .output()
         .expect("Failed to execute gh-for-gerrit unarchive");
-    assert!(unarchive_output.status.success(), "Failed to unarchive project");
+    assert!(
+        unarchive_output.status.success(),
+        "Failed to unarchive project"
+    );
 
     let unarchive_stdout = String::from_utf8_lossy(&unarchive_output.stdout);
     assert!(unarchive_stdout.contains("Unarchived repository test-repo-for-unarchive"));

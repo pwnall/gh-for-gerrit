@@ -1,8 +1,8 @@
+use super::get_current_project_from_git;
 use crate::cli::RepoCommands;
 use crate::client::GerritClient;
 use crate::models::ProjectInfo;
 use anyhow::{Context, Result};
-use super::get_current_project_from_git;
 
 pub async fn execute(client: &GerritClient, cmd: &RepoCommands) -> Result<()> {
     let RepoCommands::View {

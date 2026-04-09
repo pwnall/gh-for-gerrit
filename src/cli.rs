@@ -59,6 +59,19 @@ pub enum RepoCommands {
         /// The name of the project
         name: String,
     },
+    /// Edit repository settings
+    Edit {
+        /// The repository to edit
+        repository: Option<String>,
+
+        /// Description of the repository
+        #[arg(short = 'd', long)]
+        description: Option<String>,
+
+        /// Set the default branch name for the repository
+        #[arg(long)]
+        default_branch: Option<String>,
+    },
     /// List Gerrit projects
     List {
         /// Maximum number of projects to list
