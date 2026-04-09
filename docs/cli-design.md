@@ -195,6 +195,24 @@ This document tracks the mapping of GitHub CLI (`gh`) commands to Gerrit workflo
     *   `-s, --settings`: Open repository settings
     *   `-w, --wiki`: Open repository wiki
     *   `--help`: Show help for command
+*   `api`: Make authenticated REST API requests directly to the Gerrit instance.
+    *   `<endpoint>`: API endpoint to call.
+    *   `-F, --field <key=value>`: Add a typed parameter.
+    *   `-H, --header <key:value>`: Add a HTTP request header.
+    *   `--hostname <string>`: The Gerrit hostname for the request.
+    *   `-i, --include`: Include HTTP response status line and headers.
+    *   `--input <file>`: The file to use as body for the HTTP request.
+    *   `-X, --method <string>`: The HTTP method for the request.
+    *   `-f, --raw-field <key=value>`: Add a string parameter.
+    *   `--cache duration`: Cache the response, e.g. "3600s", "60m", "1h"
+    *   `-q, --jq string`: Query to select values from the response using jq syntax
+    *   `--paginate`: Make additional HTTP requests to fetch all pages of results
+    *   `-p, --preview strings`: Opt into GitHub API previews (names should omit '-preview')
+    *   `--silent`: Do not print the response body
+    *   `--slurp`: Use with "--paginate" to return an array of all pages of either JSON arrays or objects
+    *   `-t, --template string`: Format JSON output using a Go template; see "gh help formatting"
+    *   `--verbose`: Include full HTTP request and response in the output
+    *   `--help`: Show help for command
 *   `auth`
     *   `auth status`: Check authentication status.
     *   `--help`: Show help for command

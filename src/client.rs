@@ -30,6 +30,23 @@ impl GerritClient {
         &self.host
     }
 
+    pub fn request_builder(&self, method: reqwest::Method, path: &str) -> reqwest::RequestBuilder {
+        let api_path = if self.auth.is_some() && !path.starts_with("/a/") {
+            format!("/a{}", path)
+        } else {
+            path.to_string()
+        };
+
+        let url = format!("{}{}", self.host, api_path);
+        let mut builder = self.client.request(method, &url);
+
+        if let Some((user, pass)) = &self.auth {
+            builder = builder.basic_auth(user, Some(pass));
+        }
+
+        builder
+    }
+
     async fn request<T: for<'de> serde::Deserialize<'de>>(
         &self,
         method: reqwest::Method,

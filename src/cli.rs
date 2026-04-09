@@ -46,6 +46,71 @@ pub enum Commands {
         #[command(subcommand)]
         label_command: LabelCommands,
     },
+    /// Make authenticated REST API requests directly to the Gerrit instance
+    Api {
+        /// API endpoint to call
+        endpoint: String,
+
+        /// Add a typed parameter
+        #[arg(short = 'F', long, value_name = "key=value")]
+        field: Vec<String>,
+
+        /// Add a HTTP request header
+        #[arg(short = 'H', long, value_name = "key:value")]
+        header: Vec<String>,
+
+        /// The Gerrit hostname for the request
+        #[arg(long)]
+        hostname: Option<String>,
+
+        /// Include HTTP response status line and headers
+        #[arg(short = 'i', long)]
+        include: bool,
+
+        /// The file to use as body for the HTTP request
+        #[arg(long)]
+        input: Option<String>,
+
+        /// The HTTP method for the request
+        #[arg(short = 'X', long)]
+        method: Option<String>,
+
+        /// Add a string parameter
+        #[arg(short = 'f', long, value_name = "key=value")]
+        raw_field: Vec<String>,
+
+        /// Cache the response, e.g. "3600s", "60m", "1h"
+        #[arg(long)]
+        cache: Option<String>,
+
+        /// Query to select values from the response using jq syntax
+        #[arg(short = 'q', long)]
+        jq: Option<String>,
+
+        /// Make additional HTTP requests to fetch all pages of results
+        #[arg(long)]
+        paginate: bool,
+
+        /// Opt into GitHub API previews (names should omit '-preview')
+        #[arg(short = 'p', long)]
+        preview: Vec<String>,
+
+        /// Do not print the response body
+        #[arg(long)]
+        silent: bool,
+
+        /// Use with "--paginate" to return an array of all pages of either JSON arrays or objects
+        #[arg(long)]
+        slurp: bool,
+
+        /// Format JSON output using a Go template; see "gh help formatting"
+        #[arg(short = 't', long)]
+        template: Option<String>,
+
+        /// Include full HTTP request and response in the output
+        #[arg(long)]
+        verbose: bool,
+    },
 }
 
 #[derive(Subcommand)]

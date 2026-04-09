@@ -26,6 +26,29 @@ async fn main() -> Result<()> {
         Commands::Label { label_command } => {
             commands::label::execute(&client, label_command).await?
         }
+        Commands::Api {
+            endpoint,
+            field,
+            header,
+            hostname,
+            include,
+            input,
+            method,
+            raw_field,            cache,
+            jq,
+            paginate,
+            preview,
+            silent,
+            slurp,
+            template,
+            verbose,
+        } => {
+            commands::api::execute(
+                &client, endpoint, field, header, hostname, *include, input, method.as_deref(), raw_field,
+                cache, jq, *paginate, preview, *silent, *slurp, template, *verbose,
+            )
+            .await?
+        }
     }
 
     Ok(())

@@ -7,7 +7,7 @@ pub async fn execute(client: &GerritClient, query: &str, limit: u32) -> Result<(
     if search_query.is_empty() {
         search_query = "status:open".to_string();
     }
-    
+
     let encoded_query = urlencoding::encode(&search_query);
     let path = format!(
         "/changes/?q={}&n={}&o=CURRENT_REVISION&o=CURRENT_COMMIT",

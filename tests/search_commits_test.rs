@@ -32,7 +32,15 @@ fn test_search_commits_limit() {
 
     let output = Command::new(binary_path)
         .env("GIT_COOKIES_PATH", &container.cookies_path)
-        .args(&["--host", &host, "search", "commits", "status:open", "--limit", "5"])
+        .args(&[
+            "--host",
+            &host,
+            "search",
+            "commits",
+            "status:open",
+            "--limit",
+            "5",
+        ])
         .output()
         .expect("Failed to execute gh-for-gerrit");
 
