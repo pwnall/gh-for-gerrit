@@ -46,6 +46,11 @@ This document tracks the mapping of GitHub CLI (`gh`) commands to Gerrit workflo
         *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
     *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
     *   `--help`: Show help for command
+    *   `pr ready`: Mark a WIP (Work In Progress) change as ready for review.
+        *   `<change>`: Mark change as ready by number or ID.
+        *   `--undo`: Convert a change to WIP (draft).
+        *   `--help`: Show help for command
+        *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
     *   `pr merge`: Submit a change via the Gerrit REST API.
         *   `<change>`: Merge a pull request on GitHub (for Gerrit, a change).
         *   `-d, --delete-branch`: Delete the local and remote branch after merge.
@@ -117,10 +122,6 @@ Gerrit treats "Changes" identically to Pull Requests.
     *   `-q, --jq expression`: Filter JSON output using a jq expression
     *   `--json fields`: Output JSON with the specified fields
     *   `-t, --template string`: Format JSON output using a Go template; see "gh help formatting"
-    *   `--help`: Show help for command
-    *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
-*   `pr ready`: Mark a WIP (Work In Progress) change as ready for review.
-    *   `--undo`: Convert a change to WIP (draft).
     *   `--help`: Show help for command
     *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
 *   `pr status`: Show status of relevant open changes.

@@ -200,6 +200,15 @@ pub enum PrCommands {
         #[arg(short = 't', long)]
         title: Option<String>,
     },
+    /// Mark a WIP (Work In Progress) change as ready for review
+    Ready {
+        /// The change ID or number
+        change: String,
+
+        /// Convert a change to "draft" (WIP)
+        #[arg(long)]
+        undo: bool,
+    },
     /// Submit a change
     Merge {
         /// The change ID or number
