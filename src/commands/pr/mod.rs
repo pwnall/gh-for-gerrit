@@ -8,6 +8,7 @@ pub mod list;
 pub mod merge;
 pub mod ready;
 pub mod reopen;
+pub mod revert;
 pub mod review;
 pub mod status;
 pub mod view;
@@ -40,10 +41,26 @@ pub async fn execute(client: &GerritClient, cmd: &PrCommands) -> Result<()> {
             comment,
             delete_branch,
         } => close::execute(client, change, comment.clone(), *delete_branch).await,
-        PrCommands::Reopen {
+        PrCommands::Reopen { change, comment } => {
+            reopen::execute(client, change, comment.clone()).await
+        }
+        PrCommands::Revert {
             change,
-            comment,
-        } => reopen::execute(client, change, comment.clone()).await,
+            body,
+            body_file,
+            draft,
+            title,
+        } => {
+            revert::execute(
+                client,
+                change,
+                body.clone(),
+                body_file.clone(),
+                *draft,
+                title.clone(),
+            )
+            .await
+        }
         PrCommands::Comment {
             change,
             body,

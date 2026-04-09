@@ -246,6 +246,27 @@ pub enum PrCommands {
         #[arg(short = 'c', long)]
         comment: Option<String>,
     },
+    /// Revert a submitted change
+    Revert {
+        /// The change ID or number
+        change: String,
+
+        /// Body for the revert change
+        #[arg(short = 'b', long)]
+        body: Option<String>,
+
+        /// Read body text from file (use "-" to read from standard input)
+        #[arg(short = 'F', long, name = "body-file", conflicts_with = "body")]
+        body_file: Option<String>,
+
+        /// Mark revert change as a draft
+        #[arg(short = 'd', long)]
+        draft: bool,
+
+        /// Title for the revert change
+        #[arg(short = 't', long)]
+        title: Option<String>,
+    },
     /// Edit a change's metadata
     Edit {
         /// The change ID or number
