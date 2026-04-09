@@ -1,4 +1,5 @@
 pub mod checkout;
+pub mod diff;
 pub mod edit;
 pub mod list;
 pub mod review;
@@ -12,6 +13,14 @@ pub async fn execute(client: &GerritClient, cmd: &PrCommands) -> Result<()> {
     match cmd {
         PrCommands::List { limit } => list::execute(client, *limit).await,
         PrCommands::View { change } => view::execute(client, change).await,
+        PrCommands::Diff {
+            change,
+            color,
+            exclude,
+            name_only,
+            patch,
+            web,
+        } => diff::execute(client, change, color.clone(), exclude, *name_only, *patch, *web).await,
         PrCommands::Checkout {
             change,
             branch,

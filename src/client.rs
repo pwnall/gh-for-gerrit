@@ -84,6 +84,39 @@ impl GerritClient {
         self.request(reqwest::Method::GET, path, None).await
     }
 
+    pub async fn fetch_raw(&self, path: &str) -> Result<String> {
+        let api_path = if self.auth.is_some() && !path.starts_with("/a/") {
+            format!("/a{}", path)
+        } else {
+            path.to_string()
+        };
+
+        let url = format!("{}{}", self.host, api_path);
+        let mut builder = self.client.request(reqwest::Method::GET, &url);
+
+        if let Some((user, pass)) = &self.auth {
+            builder = builder.basic_auth(user, Some(pass));
+        }
+
+        let response = builder.send().await?;
+        let status = response.status();
+        let res = response.text().await?;
+
+        if status == StatusCode::UNAUTHORIZED {
+            anyhow::bail!(
+                "Authentication required (401). Check GERRIT_USERNAME, GERRIT_PASSWORD or ~/.gitcookies."
+            );
+        }
+        if status == StatusCode::FORBIDDEN {
+            anyhow::bail!("Access forbidden (403). Ensure the user has correct permissions.");
+        }
+        if !status.is_success() {
+            anyhow::bail!("Gerrit API error: {} - {}", status, res);
+        }
+
+        Ok(res)
+    }
+
     pub async fn put_json<T: for<'de> serde::Deserialize<'de>>(
         &self,
         path: &str,

@@ -21,6 +21,15 @@ This document tracks the mapping of GitHub CLI (`gh`) commands to Gerrit workflo
         *   `--remove-label <name>`: Remove labels (hashtags) by name.
         *   `--remove-reviewer <login>`: Remove reviewers from the change.
         *   `-t, --title <string>`: Update the commit message subject.
+    *   `pr diff`: View changes in a pull request.
+        *   `<change>`: View diff for change by number or ID.
+        *   `--color <string>`: Use color in diff output.
+        *   `-e, --exclude <patterns>`: Exclude files matching glob patterns.
+        *   `--name-only`: Display only names of changed files.
+        *   `--patch`: Display diff in patch format.
+        *   `-w, --web`: Open the change diff in the web browser.
+        *   `--help`: Show help for command
+        *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
     *   `pr checkout`
         *   `<change>`: Check out a change in git (via `refs/changes/xx/yyyyy/zz`).
         *   `-b, --branch <string>`: Local branch name to use.
@@ -92,14 +101,6 @@ Gerrit treats "Changes" identically to Pull Requests.
     *   `-q, --jq expression`: Filter JSON output using a jq expression
     *   `--json fields`: Output JSON with the specified fields
     *   `-t, --template string`: Format JSON output using a Go template; see "gh help formatting"
-    *   `--help`: Show help for command
-    *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
-*   `pr diff`: View changes in a pull request.
-    *   `--color <string>`: Use color in diff output.
-    *   `-e, --exclude <patterns>`: Exclude files matching glob patterns.
-    *   `--name-only`: Display only names of changed files.
-    *   `--patch`: Display diff in patch format.
-    *   `-w, --web`: Open the change diff in the web browser.
     *   `--help`: Show help for command
     *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
 *   `pr merge`: Submit a change via the Gerrit REST API.

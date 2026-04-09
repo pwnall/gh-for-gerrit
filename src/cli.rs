@@ -130,6 +130,31 @@ pub enum PrCommands {
         #[arg(short = 'r', long, conflicts_with_all = ["approve", "comment"])]
         request_changes: bool,
     },
+    /// View changes in a pull request
+    Diff {
+        /// The change ID or number
+        change: String,
+
+        /// Use color in diff output
+        #[arg(long)]
+        color: Option<String>,
+
+        /// Exclude files matching glob patterns from the diff
+        #[arg(short = 'e', long = "exclude")]
+        exclude: Vec<String>,
+
+        /// Display only names of changed files
+        #[arg(long)]
+        name_only: bool,
+
+        /// Display diff in patch format
+        #[arg(long)]
+        patch: bool,
+
+        /// Open the pull request diff in the browser
+        #[arg(short = 'w', long)]
+        web: bool,
+    },
     /// Edit a change's metadata
     Edit {
         /// The change ID or number
