@@ -1,0 +1,87 @@
+use clap::{Parser, Subcommand};
+
+const DEFAULT_GERRIT_HOST: &str = "https://gerrit-review.googlesource.com";
+
+/// gh-for-gerrit: A gh-like CLI tool for Gerrit
+#[derive(Parser)]
+#[command(author, version, about, long_about = None)]
+pub struct Cli {
+    #[command(subcommand)]
+    pub command: Commands,
+
+    /// Gerrit host URL
+    #[arg(long, env = "GERRIT_HOST", default_value = DEFAULT_GERRIT_HOST)]
+    pub host: String,
+}
+
+#[derive(Subcommand)]
+pub enum Commands {
+    /// Manage pull requests / changes
+    Pr {
+        #[command(subcommand)]
+        pr_command: PrCommands,
+    },
+    /// Search for changes
+    Search {
+        #[command(subcommand)]
+        search_command: SearchCommands,
+    },
+    /// Open a change in the web browser
+    Browse {
+        /// The change ID or number
+        change: String,
+    },
+    /// Manage repositories/projects
+    Repo {
+        #[command(subcommand)]
+        repo_command: RepoCommands,
+    },
+    /// Authenticate with Gerrit
+    Auth {
+        #[command(subcommand)]
+        auth_command: AuthCommands,
+    },
+}
+
+#[derive(Subcommand)]
+pub enum RepoCommands {
+    /// Create a new project
+    Create {
+        /// The name of the project
+        name: String,
+    },
+}
+
+#[derive(Subcommand)]
+pub enum AuthCommands {
+    /// Check authentication status
+    Status,
+}
+
+#[derive(Subcommand)]
+pub enum SearchCommands {
+    /// Search for changes/prs
+    Prs {
+        /// The Gerrit query string
+        query: String,
+
+        /// Number of changes to list
+        #[arg(short = 'n', long, default_value_t = 30)]
+        limit: u32,
+    },
+}
+
+#[derive(Subcommand)]
+pub enum PrCommands {
+    /// List open changes
+    List {
+        /// Number of changes to list
+        #[arg(short = 'n', long, default_value_t = 30)]
+        limit: u32,
+    },
+    /// View a change
+    View {
+        /// The change ID or number
+        change: String,
+    },
+}

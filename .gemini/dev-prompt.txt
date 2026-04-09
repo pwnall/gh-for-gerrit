@@ -1,0 +1,28 @@
+Please first read README.md to understand the project.
+
+Then please follow the steps below.
+
+1. Read `docs/cli-design.md` and take the first un-implemented subcommand
+   that can be implemented using the Gerrit API.
+
+2. Run `gh command subcommand --help` and check the arguments against the
+   list in `docs/cli-design.md`. If necessary, update `docs/cli-design.md`
+   with any missed arguments or incorrect descriptions.
+
+3. Implement the subcommand, following the project's conventions.
+
+4. Add unit tests covering the subcommand, with all supported arguments.
+
+5. Add integration tests covering the subcommand, with all supported arguments.
+   Each subcommand has its own integration tests file.
+
+6. Update README.md with any architecture changes you had to make, or any
+   important discoveries that would make it easier for someone to implement
+   future features.
+
+7. Update `docs/cli-design.md` to move the implemented subcommand to the correct
+   section.
+
+8. Make sure to delete any temporary files that you created.
+
+9. Make a git commit with the message "Add " + the subcommand you implemented.

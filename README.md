@@ -1,0 +1,71 @@
+# gh-for-gerrit
+
+`gh-for-gerrit` is a command-line interface (CLI) tool designed to bring the familiar, intuitive experience of the GitHub CLI (`gh`) to [Gerrit Code Review](https://www.gerritcodereview.com/). 
+
+The goal is to provide seamless workflows for managing changes, reviews, and projects on Gerrit using commands inspired by `gh`, reducing context switching and improving developer productivity for teams using Gerrit.
+
+## Gerrit REST API
+
+This tool interacts with Gerrit instances via the [Gerrit REST API](https://gerrit-review.googlesource.com/Documentation/rest-api.html).
+
+## Implementation Choices
+
+*   **Language**: Rust, chosen for its performance, memory safety, and excellent CLI ecosystem.
+*   **Safety**: The project strictly forbids `unsafe` code (`#![forbid(unsafe_code)]`).
+*   **CLI Parsing**: `clap` with the `derive` feature is used for robust, declarative command-line argument parsing.
+*   **Async/HTTP**: `tokio` and `reqwest` handle asynchronous HTTP requests to the Gerrit API.
+*   **Serialization**: `serde` and `serde_json` process API requests and responses.
+*   **Error Handling**: `anyhow` is used for flexible and concise error management.
+
+## GitHub CLI (`gh`) Reference
+
+For inspiration and feature comparison, here are resources for the official GitHub CLI:
+*   [GitHub CLI Manual](https://cli.github.com/manual/)
+*   [List of `gh` Commands](https://cli.github.com/manual/gh)
+*   [GitHub CLI Examples](https://cli.github.com/manual/examples)
+
+See [docs/cli-design.md](docs/cli-design.md) for a detailed breakdown of which `gh` commands map to Gerrit and which are not applicable.
+
+## Implemented Features
+
+*   `gh pr list` -> List open changes.
+*   `gh pr view <id>` -> View change details.
+*   `gh search prs <query>` -> Search for Gerrit changes using Gerrit's query syntax.
+*   `gh browse <id>` -> Open a Gerrit change in the web browser.
+*   `gh repo create <name>` -> Create a new Gerrit project.
+*   `gh auth status` -> Check authentication status (GERRIT_USERNAME/GERRIT_PASSWORD env vars).
+
+## Testing Strategy
+
+### Unit Tests
+Core logic such as string truncation and data formatting is verified using standard Rust `#[test]` modules located within the relevant source files.
+
+### Integration Tests
+The project employs a robust integration testing strategy to verify real-world compatibility with Gerrit:
+
+*   **Docker Requirement**: Integration tests require `docker` to be installed and runnable by the current user without `sudo`. They pull the official Gerrit Docker image, `gerritcodereview/gerrit` (see the [Docker Hub page](https://hub.docker.com/r/gerritcodereview/gerrit) for documentation).
+*   **Workflow**:
+    1.  Each integration test spawns a fresh, isolated Gerrit container.
+    2.  The test waits for the Gerrit REST API to become responsive.
+    3.  The test generates an HTTP password for the default `admin` user via the REST API and dynamically creates a `.gitcookies` file.
+    4.  The CLI tool is executed against this live instance using the generated `.gitcookies` to verify the behavior of the command.
+*   **Architecture**:
+    *   `tests/common/mod.rs`: Contains the `GerritContainer` struct and shared container management/setup code.
+    *   `tests/*_test.rs`: Each implemented command (e.g., `pr list`, `search prs`) has its own dedicated integration test file. Because Cargo compiles each integration test file as a separate crate, running `cargo test` spins up concurrent Gerrit containers, testing all commands simultaneously for speed.
+
+## Codebase Organization
+
+The codebase is structured to scale cleanly as more commands are added, with each major command getting its own directory/file:
+
+*   `src/cli.rs`: Defines the command-line interface using `clap`.
+*   `src/client.rs`: Contains the `GerritClient` for interacting with the REST API.
+*   `src/models.rs`: Defines the JSON data models and shared utilities.
+*   `src/commands/`: Contains the implementations for each command.
+    *   `src/commands/pr/`: Handles `pr` subcommands (`list`, `view`).
+    *   `src/commands/search/`: Handles `search` subcommands (`prs`).
+    *   `src/commands/browse.rs`: Handles the top-level `browse` command.
+*   `src/main.rs`: The main entry point that wires the CLI parser to the command implementations.
+
+## Planned Features (Inspired by `gh`)
+
+> **Developer Note**: When implementing a new command, please consult the help string of the equivalent `gh` command (e.g., `gh help pr view` or the [manual](https://cli.github.com/manual/gh)) and try to match its arguments and flags as closely as possible to maintain a familiar user experience.

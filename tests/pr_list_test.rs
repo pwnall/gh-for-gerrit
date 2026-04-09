@@ -1,0 +1,21 @@
+mod common;
+
+use std::process::Command;
+use common::GerritContainer;
+
+#[test]
+fn test_pr_list_integration() {
+    let container = GerritContainer::new();
+    let host = container.url();
+    let binary_path = env!("CARGO_BIN_EXE_gh-for-gerrit");
+
+    let output = Command::new(binary_path)
+        .env("GIT_COOKIES_PATH", &container.cookies_path)
+        .args(&["--host", &host, "pr", "list"])
+        .output()
+        .expect("Failed to execute gh-for-gerrit");
+
+    assert!(output.status.success());
+    let stdout = String::from_utf8_lossy(&output.stdout);
+    assert!(stdout.contains("NUMBER"));
+}

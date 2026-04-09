@@ -1,0 +1,44 @@
+use serde::Deserialize;
+
+#[derive(Deserialize, Debug)]
+#[allow(dead_code)]
+pub struct ChangeInfo {
+    pub _number: u32,
+    pub id: String,
+    pub project: String,
+    pub branch: String,
+    pub subject: String,
+    pub status: String,
+}
+
+#[derive(Deserialize, Debug)]
+#[allow(dead_code)]
+pub struct ChangeDetail {
+    pub _number: u32,
+    pub id: String,
+    pub project: String,
+    pub branch: String,
+    pub subject: String,
+    pub status: String,
+    pub current_revision: Option<String>,
+}
+
+pub fn truncate(s: &str, max_chars: usize) -> String {
+    match s.char_indices().nth(max_chars) {
+        None => s.to_string(),
+        Some((idx, _)) => format!("{}…", &s[..idx]),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_truncate() {
+        assert_eq!(truncate("hello world", 5), "hello…");
+        assert_eq!(truncate("hello", 5), "hello");
+        assert_eq!(truncate("short", 10), "short");
+        assert_eq!(truncate("a slightly longer string", 10), "a slightly…");
+    }
+}
