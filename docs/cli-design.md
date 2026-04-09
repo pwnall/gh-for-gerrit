@@ -225,6 +225,19 @@ This document tracks the mapping of GitHub CLI (`gh`) commands to Gerrit workflo
     *   `list`: Lists GPG keys in your Gerrit account.
         *   `--help`: Show help for command
     *   `--help`: Show help for command
+*   `ssh-key`: Manage SSH keys.
+    *   `add`: Add an SSH key to your Gerrit account.
+        *   `[<key-file>]`: File containing the SSH public key.
+        *   `-t, --title string`: Title for the new key
+        *   `--type string`: Type of the ssh key: {authentication|signing} (default "authentication")
+        *   `--help`: Show help for command
+    *   `delete`: Delete an SSH key from your Gerrit account.
+        *   `<key-id>`: Key ID to delete.
+        *   `-y, --yes`: Skip the confirmation prompt
+        *   `--help`: Show help for command
+    *   `list`: Lists SSH keys in your Gerrit account.
+        *   `--help`: Show help for command
+    *   `--help`: Show help for command
 *   `auth`
     *   `auth status`: Check authentication status.
     *   `--help`: Show help for command
@@ -483,18 +496,6 @@ Gerrit "Projects" are equivalent to Repositories.
         *   `-h, --host string`: Set per-host setting
         *   `--help`: Show help for command
     *   `--help`: Show help for command
-*   `ssh-key`: Manage SSH keys.
-    *   `add`: Add an SSH key to your Gerrit account.
-        *   `-t, --title string`: Title for the new key
-        *   `--type string`: Type of the ssh key: {authentication|signing} (default "authentication")
-        *   `--help`: Show help for command
-    *   `delete`: Delete an SSH key from your Gerrit account.
-        *   `-y, --yes`: Skip the confirmation prompt
-        *   `--help`: Show help for command
-    *   `list`: Lists SSH keys in your Gerrit account.
-        *   `--help`: Show help for command
-    *   `--help`: Show help for command
-
 ## `gh` commands not applicable to Gerrit
 
 These commands relate to GitHub-specific features that do not have a direct equivalent in Gerrit, or are outside the scope of Gerrit's core code review functionality.

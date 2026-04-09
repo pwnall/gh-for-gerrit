@@ -16,6 +16,11 @@ pub struct Cli {
 
 #[derive(Subcommand)]
 pub enum Commands {
+    /// Manage SSH keys
+    SshKey {
+        #[command(subcommand)]
+        ssh_key_command: SshKeyCommands,
+    },
     /// Manage GPG keys
     GpgKey {
         #[command(subcommand)]
@@ -812,5 +817,35 @@ pub enum GpgKeyCommands {
         yes: bool,
     },
     /// Lists GPG keys in your Gerrit account
+    List,
+}
+
+#[derive(Subcommand)]
+pub enum SshKeyCommands {
+    /// Add an SSH key to your Gerrit account
+    Add {
+        /// File containing the SSH public key
+        #[arg(value_name = "key-file")]
+        key_file: Option<String>,
+
+        /// Title for the new key
+        #[arg(short = 't', long)]
+        title: Option<String>,
+
+        /// Type of the ssh key: {authentication|signing}
+        #[arg(long, default_value = "authentication")]
+        type_: String,
+    },
+    /// Delete an SSH key from your Gerrit account
+    Delete {
+        /// Key ID to delete
+        #[arg(value_name = "key-id")]
+        key_id: String,
+
+        /// Skip the confirmation prompt
+        #[arg(short = 'y', long)]
+        yes: bool,
+    },
+    /// Lists SSH keys in your Gerrit account
     List,
 }

@@ -58,6 +58,9 @@ See [docs/cli-design.md](docs/cli-design.md) for a detailed breakdown of which `
 *   `gh gpg-key add [<key-file>]` -> Add a GPG key to your Gerrit account.
 *   `gh gpg-key delete <key-id>` -> Delete a GPG key.
 *   `gh gpg-key list` -> List your GPG keys.
+*   `gh ssh-key add [<key-file>]` -> Add an SSH key to your Gerrit account.
+*   `gh ssh-key delete <key-id>` -> Delete an SSH key.
+*   `gh ssh-key list` -> List your SSH keys.
 *   `gh auth status` -> Check authentication status (GERRIT_USERNAME/GERRIT_PASSWORD env vars).
 *   `gh label clone <source-repository> [--force] [--repo <dest>]` -> Clones review labels from one project to another.
 *   `gh label create <name> [--color <string>] [--description <string>] [--force] [--repo <dest>]` -> Create a new review label.
@@ -118,6 +121,8 @@ The codebase is structured to scale cleanly as more commands are added, with eac
 *   **GPG Keys**: The Gerrit REST API accepts a JSON array of raw GPG public key strings under the `"add"` field for `POST /accounts/self/gpgkeys`. We read from a file or stdin and pass the raw string. Gerrit does not natively store titles for GPG keys, so `--title` is ignored.
 *   **Label Listing**: The Gerrit REST API `GET /projects/{project-name}/labels/` does not expose the creation time or last updated time of labels. Therefore, when `gh label list` is invoked with `--sort created` (which is the default in `gh`), it defaults to sorting alphabetically by name.
 *   **Raw API Requests (`api`)**: Implementing `gh api` required exposing a `request_builder` method on `GerritClient` to allow constructing raw requests with custom HTTP methods, headers, and query parameters directly, bypassing the strict JSON serialization bounds of the other helper methods. It also required careful emulation of `gh`'s behavior where `GET` requests with payload data (`--field` or `--raw-field`) are automatically promoted to `POST` unless explicitly overriden via `-X GET`.
+
+*   **SSH Keys**: The Gerrit REST API for adding SSH keys (`POST /accounts/self/sshkeys`) requires the raw SSH public key text to be passed as a plain text string in the request body with `text/plain` content type, unlike GPG keys which use a JSON wrapper (`{"add": ["..."]}`). We use the `request_builder` method to send raw text.
 
 ## Planned Features (Inspired by `gh`)
 

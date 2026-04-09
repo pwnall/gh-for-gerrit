@@ -194,3 +194,13 @@ pub struct GpgKeyInfo {
     pub status: Option<String>,
     pub problems: Option<Vec<String>>,
 }
+
+#[derive(Debug, Deserialize, Serialize, Clone)]
+pub struct SshKeyInfo {
+    pub seq: i32,
+    pub ssh_public_key: String,
+    pub encoded_key: String,
+    pub algorithm: String,
+    pub comment: Option<String>,
+    pub valid: bool,
+}
