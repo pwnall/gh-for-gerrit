@@ -234,6 +234,44 @@ pub enum LabelCommands {
         #[arg(short = 'R', long)]
         repo: Option<String>,
     },
+    /// List labels in a repository
+    List {
+        /// Filter JSON output using a jq expression
+        #[arg(short = 'q', long)]
+        jq: Option<String>,
+
+        /// Output JSON with the specified fields
+        #[arg(long)]
+        json: Option<String>,
+
+        /// Maximum number of labels to fetch
+        #[arg(short = 'L', long, default_value_t = 30)]
+        limit: u32,
+
+        /// Order of labels returned: {asc|desc}
+        #[arg(long, default_value = "asc")]
+        order: String,
+
+        /// Search label names and descriptions
+        #[arg(short = 'S', long)]
+        search: Option<String>,
+
+        /// Sort fetched labels: {created|name}
+        #[arg(long, default_value = "created")]
+        sort: String,
+
+        /// Format JSON output using a Go template; see "gh help formatting"
+        #[arg(short = 't', long)]
+        template: Option<String>,
+
+        /// List labels in the web browser
+        #[arg(short = 'w', long)]
+        web: bool,
+
+        /// Select another repository using the [HOST/]OWNER/REPO format
+        #[arg(short = 'R', long)]
+        repo: Option<String>,
+    },
     /// Delete a label from a repository
     Delete {
         /// Name of the label

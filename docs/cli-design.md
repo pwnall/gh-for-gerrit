@@ -218,6 +218,17 @@ This document tracks the mapping of GitHub CLI (`gh`) commands to Gerrit workflo
         *   `--yes`: Confirm deletion without prompting
         *   `--help`: Show help for command
         *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
+    *   `list`: List labels in a repository.
+        *   `-q, --jq expression`: Filter JSON output using a jq expression
+        *   `--json fields`: Output JSON with the specified fields
+        *   `-L, --limit int`: Maximum number of labels to fetch (default 30)
+        *   `--order string`: Order of labels returned: {asc|desc} (default "asc")
+        *   `-S, --search string`: Search label names and descriptions
+        *   `--sort string`: Sort fetched labels: {created|name} (default "created")
+        *   `-t, --template string`: Format JSON output using a Go template; see "gh help formatting"
+        *   `-w, --web`: List labels in the web browser
+        *   `--help`: Show help for command
+        *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
 ## Applicable `gh` commands (Not yet implemented)
 
 These commands map well to Gerrit concepts (either via the Gerrit REST API or Git support) and are planned for future implementation.
@@ -462,20 +473,6 @@ Gerrit "Projects" are equivalent to Repositories.
     *   `set`: Update configuration with a value.
         *   `-h, --host string`: Set per-host setting
         *   `--help`: Show help for command
-    *   `--help`: Show help for command
-*   `label`: Manage Gerrit review labels.
-    *   `list`: List labels in a repository.
-        *   `-q, --jq expression`: Filter JSON output using a jq expression
-        *   `--json fields`: Output JSON with the specified fields
-        *   `-L, --limit int`: Maximum number of labels to fetch (default 30)
-        *   `--order string`: Order of labels returned: {asc|desc} (default "asc")
-        *   `-S, --search string`: Search label names and descriptions
-        *   `--sort string`: Sort fetched labels: {created|name} (default "created")
-        *   `-t, --template string`: Format JSON output using a Go template; see "gh help formatting"
-        *   `-w, --web`: List labels in the web browser
-        *   `--help`: Show help for command
-        *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
-    *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
     *   `--help`: Show help for command
 *   `gpg-key`: Manage GPG keys.
     *   `add`: Add a GPG key to your Gerrit account.

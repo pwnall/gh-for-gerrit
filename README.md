@@ -59,6 +59,7 @@ See [docs/cli-design.md](docs/cli-design.md) for a detailed breakdown of which `
 *   `gh label create <name> [--color <string>] [--description <string>] [--force] [--repo <dest>]` -> Create a new review label.
 *   `gh label edit <name> [--color <string>] [--description <string>] [--name <new-name>] [--repo <dest>]` -> Edit a review label.
 *   `gh label delete <name> [--yes] [--repo <dest>]` -> Delete a review label.
+*   `gh label list [--search <query>] [--limit <n>] [--order <asc|desc>] [--repo <dest>]` -> List labels in a repository.
 
 ## Testing Strategy
 
@@ -108,6 +109,7 @@ The codebase is structured to scale cleanly as more commands are added, with eac
 *   **Label Creation Values**: When creating a new label via `PUT /projects/{project-name}/labels/{label-name}`, Gerrit requires the `values` map to be populated. Omitting it results in a `400 Bad Request: values are required`. To implement label creation seamlessly, the CLI provides a set of default dummy values (e.g. `0`, `-1`, `+1`) during creation.
 *   **Label Deletion**: When deleting a label via `DELETE /projects/{project-name}/labels/{label-name}`, the API returns `204 No Content`. The `delete_json` client method successfully parses this as an empty JSON object (`serde_json::Value::Null`).
 *   **Label Editing**: Both label creation and editing use the `PUT /projects/{project-name}/labels/{label-name}` endpoint. To rename a label during an edit, the `name` field in the JSON body is populated with the new name. Gerrit does not natively support label colors, so the `--color` flag is accepted for CLI compatibility but ignored by the API payload.
+*   **Label Listing**: The Gerrit REST API `GET /projects/{project-name}/labels/` does not expose the creation time or last updated time of labels. Therefore, when `gh label list` is invoked with `--sort created` (which is the default in `gh`), it defaults to sorting alphabetically by name.
 
 ## Planned Features (Inspired by `gh`)
 

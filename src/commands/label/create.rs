@@ -17,8 +17,6 @@ pub async fn execute(
         get_current_project_from_git()?
     };
 
-    let encoded_project = urlencoding::encode(&project);
-    let encoded_label = urlencoding::encode(name);
     let path = generate_create_path(&project, name);
 
     // If force is false, we need to make sure the label doesn't exist yet
