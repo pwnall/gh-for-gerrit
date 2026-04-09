@@ -127,6 +127,14 @@ This document tracks the mapping of GitHub CLI (`gh`) commands to Gerrit workflo
         *   `--topic strings`: Filter by topic
         *   `--visibility string`: Filter by repository visibility: {public|private|internal}
         *   `--help`: Show help for command
+    *   `repo view`: View project details.
+        *   `[<repository>]`: The repository to view.
+        *   `-b, --branch <string>`: View a specific branch.
+        *   `-w, --web`: Open a project in the browser.
+        *   `-q, --jq expression`: Filter JSON output using a jq expression
+        *   `--json fields`: Output JSON with the specified fields
+        *   `-t, --template string`: Format JSON output using a Go template; see "gh help formatting"
+        *   `--help`: Show help for command
     *   `--help`: Show help for command
 *   `browse`
     *   `browse <change>`: Open a change in the web browser.
@@ -323,13 +331,6 @@ Gerrit "Projects" are equivalent to Repositories.
     *   `[<directory>]`: Directory to clone into.
     *   `--no-upstream`: Do not add an upstream remote when cloning a fork
     *   `-u, --upstream-remote-name string`: Upstream remote name when cloning a fork (default "upstream")
-    *   `--help`: Show help for command
-*   `repo view`: View project details.
-    *   `-b, --branch <string>`: View a specific branch.
-    *   `-w, --web`: Open a project in the browser.
-    *   `-q, --jq expression`: Filter JSON output using a jq expression
-    *   `--json fields`: Output JSON with the specified fields
-    *   `-t, --template string`: Format JSON output using a Go template; see "gh help formatting"
     *   `--help`: Show help for command
 *   `repo archive`: Archive a project (Set state to read-only).
     *   `-y, --yes`: Skip the confirmation prompt

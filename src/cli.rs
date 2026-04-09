@@ -99,6 +99,31 @@ pub enum RepoCommands {
         /// The owner (prefix in Gerrit) to filter by
         owner: Option<String>,
     },
+    /// View project details
+    View {
+        /// The repository to view
+        repository: Option<String>,
+
+        /// View a specific branch of the repository
+        #[arg(short = 'b', long)]
+        branch: Option<String>,
+
+        /// Filter JSON output using a jq expression
+        #[arg(short = 'q', long, name = "expression")]
+        jq: Option<String>,
+
+        /// Output JSON with the specified fields
+        #[arg(long, name = "fields")]
+        json: Option<String>,
+
+        /// Format JSON output using a Go template
+        #[arg(short = 't', long, name = "string")]
+        template: Option<String>,
+
+        /// Open a repository in the browser
+        #[arg(short = 'w', long)]
+        web: bool,
+    },
 }
 
 #[derive(Subcommand)]

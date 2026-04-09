@@ -47,6 +47,7 @@ See [docs/cli-design.md](docs/cli-design.md) for a detailed breakdown of which `
 *   `gh browse <id>` -> Open a Gerrit change in the web browser.
 *   `gh repo create <name>` -> Create a new Gerrit project.
 *   `gh repo list` -> List Gerrit projects.
+*   `gh repo view [<name>]` -> View project details (name inferred from git remote if omitted).
 *   `gh auth status` -> Check authentication status (GERRIT_USERNAME/GERRIT_PASSWORD env vars).
 
 ## Testing Strategy
@@ -86,6 +87,7 @@ The codebase is structured to scale cleanly as more commands are added, with eac
 *   **Authenticated Endpoints**: The `GerritClient`'s request methods automatically prepend `/a/` to paths if authentication credentials are provided and the path doesn't already start with it. This allows command implementations to use standard unauthenticated endpoint paths (e.g., `/changes/{}/abandon`), while the client seamlessly handles authentication routing.
 *   **Update-Branch**: The `gh pr update-branch` command is implemented via Gerrit's `POST /changes/{id}/rebase` API, as Gerrit changes are updated exclusively by rebasing (merge commits from updates aren't natively supported in the same way as GitHub).
 *   **Revert Commit Messages**: The Gerrit REST API's `RevertInput` only takes a single `message` string rather than a separate title and body. To maintain compatibility with GitHub CLI's `--title` and `--body` flags, `gh pr revert` combines them. If only `--body` is provided, the CLI first fetches the change to prepend `Revert "{subject}"` so the resulting commit message retains context.
+*   **Git Remote Parsing**: Gerrit project names frequently contain slashes (e.g. `platform/frameworks/base`). When inferring the current project from `git config --get remote.origin.url`, the CLI carefully strips the scheme (`https://`, `ssh://`) and the `/a/` authenticated prefix without breaking slash-separated project names.
 
 ## Planned Features (Inspired by `gh`)
 
