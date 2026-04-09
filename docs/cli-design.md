@@ -74,6 +74,11 @@ This document tracks the mapping of GitHub CLI (`gh`) commands to Gerrit workflo
         *   `-t, --subject text`: Subject text for the merge commit
         *   `--help`: Show help for command
         *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
+    *   `pr close`: Abandon a change.
+        *   `-c, --comment <string>`: Leave an abandon comment.
+        *   `-d, --delete-branch`: Delete the local and remote branch after close
+        *   `--help`: Show help for command
+        *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
 *   `search`
     *   `search prs`
         *   `<query>`: Search using Gerrit's query syntax.
@@ -151,11 +156,6 @@ Gerrit treats "Changes" identically to Pull Requests.
     *   `-p, --project title`: Add the pull request to projects by title
     *   `--recover string`: Recover input from a failed run of create
     *   `-T, --template file`: Template file to use as starting body text
-    *   `--help`: Show help for command
-    *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
-*   `pr close`: Abandon a change.
-    *   `-c, --comment <string>`: Leave an abandon comment.
-    *   `-d, --delete-branch`: Delete the local and remote branch after close
     *   `--help`: Show help for command
     *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
 *   `pr comment`: Add a comment to a change.

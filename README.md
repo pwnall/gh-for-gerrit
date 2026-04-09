@@ -34,6 +34,7 @@ See [docs/cli-design.md](docs/cli-design.md) for a detailed breakdown of which `
 *   `gh pr review <id>` -> Add a review/vote to a change.
 *   `gh pr edit <id>` -> Edit a change's metadata (title, body, reviewers, assignees, labels/hashtags).
 *   `gh pr ready <id>` -> Mark a WIP (Work In Progress) change as ready for review.
+*   `gh pr close <id>` -> Abandon a change.
 *   `gh pr checks <id>` -> View the status of checks (Gerrit submit requirements).
 *   `gh pr diff <id>` -> View changes in a pull request.
 *   `gh pr merge <id>` -> Submit a change.
@@ -77,6 +78,7 @@ The codebase is structured to scale cleanly as more commands are added, with eac
 ### Important Architectural Discoveries
 *   **Gerrit Checks vs Submit Requirements**: Gerrit 3.6+ utilizes Submit Requirements to define passing/failing state for a change rather than explicit CI "checks". Future commands mapping to check status (e.g., `pr checks`) should poll `/changes/{id}/detail?o=SUBMIT_REQUIREMENTS` and map `SATISFIED`/`UNSATISFIED` to `pass`/`fail` respectively, treating `NOT_APPLICABLE` and `OVERRIDDEN` as skipped/passing.
 *   **Polling vs Watching**: Since Gerrit does not provide a standard stream for CI checks out of the box, `gh pr checks --watch` is implemented as a simple polling loop using `tokio::time::sleep`.
+*   **Authenticated Endpoints**: The `GerritClient`'s request methods automatically prepend `/a/` to paths if authentication credentials are provided and the path doesn't already start with it. This allows command implementations to use standard unauthenticated endpoint paths (e.g., `/changes/{}/abandon`), while the client seamlessly handles authentication routing.
 
 ## Planned Features (Inspired by `gh`)
 

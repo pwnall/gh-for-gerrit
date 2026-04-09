@@ -187,6 +187,19 @@ pub enum PrCommands {
         #[arg(short = 'w', long)]
         web: bool,
     },
+    /// Abandon a change
+    Close {
+        /// The change ID or number
+        change: String,
+
+        /// Leave a closing comment
+        #[arg(short = 'c', long)]
+        comment: Option<String>,
+
+        /// Delete the local and remote branch after close
+        #[arg(short = 'd', long)]
+        delete_branch: bool,
+    },
     /// Edit a change's metadata
     Edit {
         /// The change ID or number
