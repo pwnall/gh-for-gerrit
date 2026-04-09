@@ -213,6 +213,19 @@ pub enum LabelCommands {
         #[arg(short = 'R', long)]
         repo: Option<String>,
     },
+    /// Delete a label from a repository
+    Delete {
+        /// Name of the label
+        name: String,
+
+        /// Confirm deletion without prompting
+        #[arg(long)]
+        yes: bool,
+
+        /// Select another repository using the [HOST/]OWNER/REPO format
+        #[arg(short = 'R', long)]
+        repo: Option<String>,
+    },
 }
 
 #[derive(Subcommand)]

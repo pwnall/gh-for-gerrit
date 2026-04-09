@@ -1,5 +1,6 @@
 pub mod clone;
 pub mod create;
+pub mod delete;
 
 use crate::cli::LabelCommands;
 use crate::client::GerritClient;
@@ -19,5 +20,8 @@ pub async fn execute(client: &GerritClient, cmd: &LabelCommands) -> Result<()> {
             force,
             repo,
         } => create::execute(client, name, color, description, *force, repo).await,
+        LabelCommands::Delete { name, yes, repo } => {
+            delete::execute(client, name, *yes, repo).await
+        }
     }
 }

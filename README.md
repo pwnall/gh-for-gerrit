@@ -56,6 +56,7 @@ See [docs/cli-design.md](docs/cli-design.md) for a detailed breakdown of which `
 *   `gh auth status` -> Check authentication status (GERRIT_USERNAME/GERRIT_PASSWORD env vars).
 *   `gh label clone <source-repository> [--force] [--repo <dest>]` -> Clones review labels from one project to another.
 *   `gh label create <name> [--color <string>] [--description <string>] [--force] [--repo <dest>]` -> Create a new review label.
+*   `gh label delete <name> [--yes] [--repo <dest>]` -> Delete a review label.
 
 ## Testing Strategy
 
@@ -102,6 +103,7 @@ The codebase is structured to scale cleanly as more commands are added, with eac
 *   **Plugins in Integration Tests**: The `gerritcodereview/gerrit` Docker image comes with many core plugins pre-installed and enabled, including the `delete-project` plugin. This means commands that depend on these plugins (e.g., `repo delete` using `DELETE /projects/{project-name}`) can be integration tested without any custom container setup.
 *   **Labels Endpoint Output**: The Gerrit REST API endpoint `GET /projects/{project-name}/labels/` returns a JSON array of `LabelDefinitionInfo` objects (`Vec<LabelDefinitionInfo>`), rather than a dictionary keyed by label name.
 *   **Label Creation Values**: When creating a new label via `PUT /projects/{project-name}/labels/{label-name}`, Gerrit requires the `values` map to be populated. Omitting it results in a `400 Bad Request: values are required`. To implement label creation seamlessly, the CLI provides a set of default dummy values (e.g. `0`, `-1`, `+1`) during creation.
+*   **Label Deletion**: When deleting a label via `DELETE /projects/{project-name}/labels/{label-name}`, the API returns `204 No Content`. The `delete_json` client method successfully parses this as an empty JSON object (`serde_json::Value::Null`).
 
 ## Planned Features (Inspired by `gh`)
 

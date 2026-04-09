@@ -184,6 +184,11 @@ This document tracks the mapping of GitHub CLI (`gh`) commands to Gerrit workflo
         *   `-f, --force`: Update the label color and description if label already exists
         *   `--help`: Show help for command
         *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
+    *   `delete`: Delete a label from a repository.
+        *   `<name>`: Name of the label to delete.
+        *   `--yes`: Confirm deletion without prompting
+        *   `--help`: Show help for command
+        *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
 ## Applicable `gh` commands (Not yet implemented)
 
 These commands map well to Gerrit concepts (either via the Gerrit REST API or Git support) and are planned for future implementation.
@@ -454,10 +459,6 @@ Gerrit "Projects" are equivalent to Repositories.
         *   `--help`: Show help for command
     *   `--help`: Show help for command
 *   `label`: Manage Gerrit review labels.
-    *   `delete`: Delete a label from a repository.
-        *   `--yes`: Confirm deletion without prompting
-        *   `--help`: Show help for command
-        *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
     *   `edit`: Edit a label.
         *   `-c, --color string`: Color of the label
         *   `-d, --description string`: Description of the label
