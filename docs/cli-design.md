@@ -177,6 +177,13 @@ This document tracks the mapping of GitHub CLI (`gh`) commands to Gerrit workflo
         *   `-f, --force`: Overwrite labels in the destination repository
         *   `--help`: Show help for command
         *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
+    *   `create`: Create a new label.
+        *   `<name>`: Name of the label.
+        *   `-c, --color string`: Color of the label
+        *   `-d, --description string`: Description of the label
+        *   `-f, --force`: Update the label color and description if label already exists
+        *   `--help`: Show help for command
+        *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
 ## Applicable `gh` commands (Not yet implemented)
 
 These commands map well to Gerrit concepts (either via the Gerrit REST API or Git support) and are planned for future implementation.
@@ -208,6 +215,7 @@ Gerrit treats "Changes" identically to Pull Requests.
     *   `-t, --template string`: Format JSON output using a Go template; see "gh help formatting"
     *   `--help`: Show help for command
     *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
+*   `pr create`: Create a pull request.
     *   `-a, --assignee <login>`: Assign the change.
     *   `-B, --base <branch>`: Target branch.
     *   `-b, --body <string>`: Commit message body.
@@ -446,12 +454,6 @@ Gerrit "Projects" are equivalent to Repositories.
         *   `--help`: Show help for command
     *   `--help`: Show help for command
 *   `label`: Manage Gerrit review labels.
-    *   `create`: Create a new label.
-        *   `-c, --color string`: Color of the label
-        *   `-d, --description string`: Description of the label
-        *   `-f, --force`: Update the label color and description if label already exists
-        *   `--help`: Show help for command
-        *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
     *   `delete`: Delete a label from a repository.
         *   `--yes`: Confirm deletion without prompting
         *   `--help`: Show help for command

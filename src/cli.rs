@@ -192,6 +192,27 @@ pub enum LabelCommands {
         #[arg(short = 'R', long)]
         repo: Option<String>,
     },
+    /// Create a new label
+    Create {
+        /// Name of the label
+        name: String,
+
+        /// Color of the label
+        #[arg(short = 'c', long)]
+        color: Option<String>,
+
+        /// Description of the label
+        #[arg(short = 'd', long)]
+        description: Option<String>,
+
+        /// Update the label color and description if label already exists
+        #[arg(short = 'f', long)]
+        force: bool,
+
+        /// Select another repository using the [HOST/]OWNER/REPO format
+        #[arg(short = 'R', long)]
+        repo: Option<String>,
+    },
 }
 
 #[derive(Subcommand)]
