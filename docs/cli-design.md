@@ -90,6 +90,11 @@ This document tracks the mapping of GitHub CLI (`gh`) commands to Gerrit workflo
         *   `-d, --delete-branch`: Delete the local and remote branch after close
         *   `--help`: Show help for command
         *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
+    *   `pr reopen`: Restore an abandoned change.
+        *   `<change>`: Restore a change by number or ID.
+        *   `-c, --comment <string>`: Leave a restore comment.
+        *   `--help`: Show help for command
+        *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
 *   `search`
     *   `search prs`
         *   `<query>`: Search using Gerrit's query syntax.
@@ -167,10 +172,6 @@ Gerrit treats "Changes" identically to Pull Requests.
     *   `-p, --project title`: Add the pull request to projects by title
     *   `--recover string`: Recover input from a failed run of create
     *   `-T, --template file`: Template file to use as starting body text
-    *   `--help`: Show help for command
-    *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
-*   `pr reopen`: Restore an abandoned change.
-    *   `-c, --comment <string>`: Leave a restore comment.
     *   `--help`: Show help for command
     *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
 *   `pr revert`: Revert a submitted change.

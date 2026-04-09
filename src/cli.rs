@@ -237,6 +237,15 @@ pub enum PrCommands {
         #[arg(short = 'd', long)]
         delete_branch: bool,
     },
+    /// Restore an abandoned change
+    Reopen {
+        /// The change ID or number
+        change: String,
+
+        /// Leave a reopening comment
+        #[arg(short = 'c', long)]
+        comment: Option<String>,
+    },
     /// Edit a change's metadata
     Edit {
         /// The change ID or number
