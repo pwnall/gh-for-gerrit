@@ -25,6 +25,14 @@ pub struct ChangeDetail {
     pub topic: Option<String>,
     pub current_revision: Option<String>,
     pub revisions: Option<std::collections::HashMap<String, RevisionInfo>>,
+    pub submit_requirements: Option<Vec<SubmitRequirementResultInfo>>,
+}
+
+#[derive(Deserialize, Debug)]
+#[allow(dead_code)]
+pub struct SubmitRequirementResultInfo {
+    pub name: String,
+    pub status: String,
 }
 
 #[derive(Deserialize, Debug)]

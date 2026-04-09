@@ -153,17 +153,6 @@ Gerrit treats "Changes" identically to Pull Requests.
     *   `-T, --template file`: Template file to use as starting body text
     *   `--help`: Show help for command
     *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
-*   `pr checks`: View the status of checks (Maps to Gerrit CI/Verified labels and submit requirements).
-    *   `--watch`: Watch checks until they finish.
-    *   `--fail-fast`: Exit watch mode on first check failure
-    *   `-i, --interval int`: Refresh interval in seconds in watch mode (default 10)
-    *   `-q, --jq expression`: Filter JSON output using a jq expression
-    *   `--json fields`: Output JSON with the specified fields
-    *   `--required`: Only show checks that are required
-    *   `-t, --template string`: Format JSON output using a Go template; see "gh help formatting"
-    *   `-w, --web`: Open the web browser to show details about checks
-    *   `--help`: Show help for command
-    *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
 *   `pr close`: Abandon a change.
     *   `-c, --comment <string>`: Leave an abandon comment.
     *   `-d, --delete-branch`: Delete the local and remote branch after close
@@ -580,6 +569,27 @@ These commands relate to GitHub-specific features that do not have a direct equi
     *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
 *   `repo autolink`: Manage autolink references.
     *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
+    *   `--help`: Show help for command
+*   `repo deploy-key`: Manage deploy keys in a repository.
+    *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
+    *   `--help`: Show help for command
+*   `repo fork`: Create a fork of a repository (Gerrit operates on a centralized model).
+    *   `--clone`: Clone the fork
+    *   `--default-branch-only`: Only include the default branch in the fork
+    *   `--fork-name string`: Rename the forked repository
+    *   `--org string`: Create the fork in an organization
+    *   `--remote`: Add a git remote for the fork
+    *   `--remote-name string`: Specify the name for the new remote (default "origin")
+    *   `--help`: Show help for command
+*   `repo gitignore`: Manage gitignore templates.
+    *   `--help`: Show help for command
+*   `repo license`: Explore repository licenses.
+    *   `--help`: Show help for command
+*   `repo rename`: Rename a repository (Gerrit requires backend filesystem modifications).
+    *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
+    *   `-y, --yes`: Skip the confirmation prompt
+    *   `--help`: Show help for command
+EPO`: Select another repository using the [HOST/]OWNER/REPO format
     *   `--help`: Show help for command
 *   `repo deploy-key`: Manage deploy keys in a repository.
     *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format

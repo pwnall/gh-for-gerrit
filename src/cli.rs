@@ -86,6 +86,31 @@ pub enum PrCommands {
         conflict_status: bool,
     },
 
+    /// View the status of checks
+    Checks {
+        /// The change ID or number
+        change: String,
+
+        /// Watch checks until they finish
+        #[arg(long)]
+        watch: bool,
+
+        /// Exit watch mode on first check failure
+        #[arg(long)]
+        fail_fast: bool,
+
+        /// Refresh interval in seconds in watch mode
+        #[arg(short = 'i', long, default_value_t = 10)]
+        interval: u32,
+
+        /// Only show checks that are required
+        #[arg(long)]
+        required: bool,
+
+        /// Open the web browser to show details about checks
+        #[arg(short = 'w', long)]
+        web: bool,
+    },
     /// View a change
     View {
         /// The change ID or number

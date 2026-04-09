@@ -1,3 +1,4 @@
+pub mod checks;
 pub mod checkout;
 pub mod diff;
 pub mod edit;
@@ -16,6 +17,16 @@ pub async fn execute(client: &GerritClient, cmd: &PrCommands) -> Result<()> {
     match cmd {
         PrCommands::Status { conflict_status } => status::execute(client, *conflict_status).await,
         PrCommands::List { limit } => list::execute(client, *limit).await,
+        PrCommands::Checks {
+            change,
+            watch,
+            fail_fast,
+            interval,
+            required,
+            web,
+        } => {
+            checks::execute(client, change, *watch, *fail_fast, *interval, *required, *web).await
+        }
         PrCommands::View { change } => view::execute(client, change).await,
         PrCommands::Ready { change, undo } => ready::execute(client, change, *undo).await,
         PrCommands::Merge {
