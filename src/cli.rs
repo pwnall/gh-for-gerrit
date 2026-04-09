@@ -41,6 +41,11 @@ pub enum Commands {
         #[command(subcommand)]
         auth_command: AuthCommands,
     },
+    /// Manage Gerrit review labels
+    Label {
+        #[command(subcommand)]
+        label_command: LabelCommands,
+    },
 }
 
 #[derive(Subcommand)]
@@ -170,6 +175,23 @@ pub enum RepoCommands {
 pub enum AuthCommands {
     /// Check authentication status
     Status,
+}
+
+#[derive(Subcommand)]
+pub enum LabelCommands {
+    /// Clones labels from one repository to another
+    Clone {
+        /// Source repository to clone labels from
+        source_repository: String,
+
+        /// Overwrite labels in the destination repository
+        #[arg(short = 'f', long)]
+        force: bool,
+
+        /// Select another destination repository using the [HOST/]OWNER/REPO format
+        #[arg(short = 'R', long)]
+        repo: Option<String>,
+    },
 }
 
 #[derive(Subcommand)]

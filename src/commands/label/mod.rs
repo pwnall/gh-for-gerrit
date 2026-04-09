@@ -1,0 +1,15 @@
+pub mod clone;
+
+use crate::cli::LabelCommands;
+use crate::client::GerritClient;
+use anyhow::Result;
+
+pub async fn execute(client: &GerritClient, cmd: &LabelCommands) -> Result<()> {
+    match cmd {
+        LabelCommands::Clone {
+            source_repository,
+            force,
+            repo,
+        } => clone::execute(client, source_repository, *force, repo).await,
+    }
+}

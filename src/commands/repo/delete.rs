@@ -12,7 +12,6 @@ pub async fn execute(client: &GerritClient, repository: &Option<String>, yes: bo
         repo.clone()
     } else {
         get_current_project_from_git()?
-            .ok_or_else(|| anyhow::anyhow!("Could not infer repository name from git remote. Please run inside a git repository or pass the repository name."))?
     };
 
     if !yes {

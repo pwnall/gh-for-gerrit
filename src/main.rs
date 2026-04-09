@@ -23,6 +23,7 @@ async fn main() -> Result<()> {
         }
         Commands::Repo { repo_command } => commands::repo::execute(&client, repo_command).await?,
         Commands::Auth { auth_command } => commands::auth::execute(&client, auth_command).await?,
+        Commands::Label { label_command } => commands::label::execute(&client, label_command).await?,
     }
 
     Ok(())

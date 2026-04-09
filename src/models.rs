@@ -1,4 +1,4 @@
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
 #[derive(Deserialize, Debug)]
 #[allow(dead_code)]
@@ -89,4 +89,49 @@ pub struct CommitInfo {
     pub commit: String,
     pub subject: String,
     pub message: String,
+}
+
+#[derive(Serialize, Deserialize, Debug)]
+#[allow(dead_code)]
+pub struct LabelDefinitionInfo {
+    pub name: Option<String>,
+    pub project: Option<String>,
+    pub function: Option<String>,
+    pub values: std::collections::BTreeMap<String, String>,
+    pub default_value: Option<i16>,
+    pub branches: Option<Vec<String>>,
+    pub can_override: Option<bool>,
+    pub copy_any_score: Option<bool>,
+    pub copy_min_score: Option<bool>,
+    pub copy_max_score: Option<bool>,
+    pub copy_all_scores_if_no_change: Option<bool>,
+    pub copy_all_scores_if_no_code_change: Option<bool>,
+    pub copy_all_scores_on_trivial_rebase: Option<bool>,
+    pub copy_all_scores_on_merge_first_parent_update: Option<bool>,
+    pub copy_values: Option<Vec<i16>>,
+    pub allow_post_submit: Option<bool>,
+    pub ignore_self_approval: Option<bool>,
+    pub description: Option<String>,
+}
+
+#[derive(Serialize, Debug)]
+pub struct LabelDefinitionInput {
+    pub commit_message: Option<String>,
+    pub name: Option<String>,
+    pub function: Option<String>,
+    pub values: Option<std::collections::BTreeMap<String, String>>,
+    pub default_value: Option<i16>,
+    pub branches: Option<Vec<String>>,
+    pub can_override: Option<bool>,
+    pub copy_any_score: Option<bool>,
+    pub copy_min_score: Option<bool>,
+    pub copy_max_score: Option<bool>,
+    pub copy_all_scores_if_no_change: Option<bool>,
+    pub copy_all_scores_if_no_code_change: Option<bool>,
+    pub copy_all_scores_on_trivial_rebase: Option<bool>,
+    pub copy_all_scores_on_merge_first_parent_update: Option<bool>,
+    pub copy_values: Option<Vec<i16>>,
+    pub allow_post_submit: Option<bool>,
+    pub ignore_self_approval: Option<bool>,
+    pub description: Option<String>,
 }

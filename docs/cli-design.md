@@ -172,6 +172,11 @@ This document tracks the mapping of GitHub CLI (`gh`) commands to Gerrit workflo
     *   `auth status`: Check authentication status.
     *   `--help`: Show help for command
 
+*   `label`
+    *   `clone`: Clones labels from one repository to another.
+        *   `-f, --force`: Overwrite labels in the destination repository
+        *   `--help`: Show help for command
+        *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
 ## Applicable `gh` commands (Not yet implemented)
 
 These commands map well to Gerrit concepts (either via the Gerrit REST API or Git support) and are planned for future implementation.
@@ -441,10 +446,6 @@ Gerrit "Projects" are equivalent to Repositories.
         *   `--help`: Show help for command
     *   `--help`: Show help for command
 *   `label`: Manage Gerrit review labels.
-    *   `clone`: Clones labels from one repository to another.
-        *   `-f, --force`: Overwrite labels in the destination repository
-        *   `--help`: Show help for command
-        *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
     *   `create`: Create a new label.
         *   `-c, --color string`: Color of the label
         *   `-d, --description string`: Description of the label
