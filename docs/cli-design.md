@@ -245,6 +245,16 @@ This document tracks the mapping of GitHub CLI (`gh`) commands to Gerrit workflo
         *   `--help`: Show help for command
     *   `--help`: Show help for command
 *   `auth`
+    *   `auth login`: Authenticate with Gerrit (using HTTP passwords or OAuth flows).
+        *   `-h, --hostname <string>`: The hostname of the Gerrit instance to authenticate with.
+        *   `-p, --git-protocol <string>`: The protocol to use for git operations: {ssh|https}.
+        *   `-w, --web`: Open a browser to authenticate.
+        *   `--with-token`: Read token from standard input.
+        *   `-c, --clipboard`: Copy one-time OAuth device code to clipboard
+        *   `--insecure-storage`: Save authentication credentials in plain text instead of credential store
+        *   `-s, --scopes strings`: Additional authentication scopes to request
+        *   `--skip-ssh-key`: Skip generate/upload SSH key prompt
+        *   `--help`: Show help for command
     *   `auth status`: Check authentication status.
     *   `--help`: Show help for command
 
@@ -391,16 +401,6 @@ Gerrit "Projects" are equivalent to Repositories.
     *   `--help`: Show help for command
 
 ### Authentication (`auth`)
-*   `auth login`: Authenticate with Gerrit (using HTTP passwords or OAuth flows).
-    *   `-h, --hostname <string>`: The hostname of the Gerrit instance to authenticate with.
-    *   `-p, --git-protocol <string>`: The protocol to use for git operations: {ssh|https}.
-    *   `-w, --web`: Open a browser to authenticate.
-    *   `--with-token`: Read token from standard input.
-    *   `-c, --clipboard`: Copy one-time OAuth device code to clipboard
-    *   `--insecure-storage`: Save authentication credentials in plain text instead of credential store
-    *   `-s, --scopes strings`: Additional authentication scopes to request
-    *   `--skip-ssh-key`: Skip generate/upload SSH key prompt
-    *   `--help`: Show help for command
 *   `auth logout`: Remove authentication credentials.
     *   `-h, --hostname <string>`: The hostname of the Gerrit instance to log out of.
     *   `-u, --user <string>`: The account to log out of.

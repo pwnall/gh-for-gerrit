@@ -268,6 +268,45 @@ pub enum RepoCommands {
 
 #[derive(Subcommand)]
 pub enum AuthCommands {
+    /// Authenticate with Gerrit (using HTTP passwords)
+    #[command(disable_help_flag = true)]
+    Login {
+        /// The hostname of the Gerrit instance to authenticate with
+        #[arg(short = 'h', long)]
+        hostname: Option<String>,
+
+        /// The protocol to use for git operations: {ssh|https}
+        #[arg(short = 'p', long)]
+        git_protocol: Option<String>,
+
+        /// Open a browser to authenticate
+        #[arg(short = 'w', long)]
+        web: bool,
+
+        /// Read token from standard input
+        #[arg(long)]
+        with_token: bool,
+
+        /// Copy one-time OAuth device code to clipboard
+        #[arg(short = 'c', long)]
+        clipboard: bool,
+
+        /// Save authentication credentials in plain text instead of credential store
+        #[arg(long)]
+        insecure_storage: bool,
+
+        /// Additional authentication scopes to request
+        #[arg(short = 's', long)]
+        scopes: Vec<String>,
+
+        /// Skip generate/upload SSH key prompt
+        #[arg(long)]
+        skip_ssh_key: bool,
+
+        /// Print help
+        #[arg(long, action = clap::ArgAction::Help)]
+        help: Option<bool>,
+    },
     /// Check authentication status
     Status,
 }
