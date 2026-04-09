@@ -321,6 +321,15 @@ pub enum PrCommands {
         #[arg(long)]
         undo: bool,
     },
+    /// Update a pull request branch with latest changes of the base branch
+    UpdateBranch {
+        /// The change ID or number
+        change: String,
+
+        /// Update PR branch by rebasing on top of latest base branch
+        #[arg(long)]
+        rebase: bool,
+    },
     /// Submit a change
     Merge {
         /// The change ID or number

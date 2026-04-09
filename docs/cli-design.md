@@ -95,6 +95,9 @@ This document tracks the mapping of GitHub CLI (`gh`) commands to Gerrit workflo
         *   `-c, --comment <string>`: Leave a restore comment.
         *   `--help`: Show help for command
         *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
+    *   `pr update-branch`: Rebase a change on top of the latest base branch.
+        *   `<change>`: Update branch for change by number or ID.
+        *   `--rebase`: Update PR branch by rebasing on top of latest base branch.
     *   `pr revert`: Revert a submitted change.
         *   `<change>`: Revert a change by number or ID.
         *   `-b, --body <string>`: Body for the revert change.
@@ -180,9 +183,6 @@ Gerrit treats "Changes" identically to Pull Requests.
     *   `-p, --project title`: Add the pull request to projects by title
     *   `--recover string`: Recover input from a failed run of create
     *   `-T, --template file`: Template file to use as starting body text
-    *   `--help`: Show help for command
-    *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
-    *   `pr update-branch`: Rebase a change on top of the latest base branch.
     *   `--help`: Show help for command
     *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
 

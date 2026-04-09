@@ -11,6 +11,7 @@ pub mod reopen;
 pub mod revert;
 pub mod review;
 pub mod status;
+pub mod update_branch;
 pub mod view;
 
 use crate::cli::PrCommands;
@@ -36,6 +37,9 @@ pub async fn execute(client: &GerritClient, cmd: &PrCommands) -> Result<()> {
         }
         PrCommands::View { change } => view::execute(client, change).await,
         PrCommands::Ready { change, undo } => ready::execute(client, change, *undo).await,
+        PrCommands::UpdateBranch { change, rebase } => {
+            update_branch::execute(client, change, *rebase).await
+        }
         PrCommands::Close {
             change,
             comment,

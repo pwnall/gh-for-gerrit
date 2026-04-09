@@ -42,6 +42,7 @@ See [docs/cli-design.md](docs/cli-design.md) for a detailed breakdown of which `
 *   `gh pr diff <id>` -> View changes in a pull request.
 *   `gh pr merge <id>` -> Submit a change.
 *   `gh pr status` -> Show status of relevant open changes.
+*   `gh pr update-branch <id>` -> Rebase a change on top of its destination branch.
 *   `gh search prs <query>` -> Search for Gerrit changes using Gerrit's query syntax.
 *   `gh browse <id>` -> Open a Gerrit change in the web browser.
 *   `gh repo create <name>` -> Create a new Gerrit project.
@@ -82,6 +83,7 @@ The codebase is structured to scale cleanly as more commands are added, with eac
 *   **Gerrit Checks vs Submit Requirements**: Gerrit 3.6+ utilizes Submit Requirements to define passing/failing state for a change rather than explicit CI "checks". Future commands mapping to check status (e.g., `pr checks`) should poll `/changes/{id}/detail?o=SUBMIT_REQUIREMENTS` and map `SATISFIED`/`UNSATISFIED` to `pass`/`fail` respectively, treating `NOT_APPLICABLE` and `OVERRIDDEN` as skipped/passing.
 *   **Polling vs Watching**: Since Gerrit does not provide a standard stream for CI checks out of the box, `gh pr checks --watch` is implemented as a simple polling loop using `tokio::time::sleep`.
 *   **Authenticated Endpoints**: The `GerritClient`'s request methods automatically prepend `/a/` to paths if authentication credentials are provided and the path doesn't already start with it. This allows command implementations to use standard unauthenticated endpoint paths (e.g., `/changes/{}/abandon`), while the client seamlessly handles authentication routing.
+*   **Update-Branch**: The `gh pr update-branch` command is implemented via Gerrit's `POST /changes/{id}/rebase` API, as Gerrit changes are updated exclusively by rebasing (merge commits from updates aren't natively supported in the same way as GitHub).
 *   **Revert Commit Messages**: The Gerrit REST API's `RevertInput` only takes a single `message` string rather than a separate title and body. To maintain compatibility with GitHub CLI's `--title` and `--body` flags, `gh pr revert` combines them. If only `--body` is provided, the CLI first fetches the change to prepend `Revert "{subject}"` so the resulting commit message retains context.
 
 ## Planned Features (Inspired by `gh`)
