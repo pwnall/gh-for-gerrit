@@ -117,6 +117,10 @@ This document tracks the mapping of GitHub CLI (`gh`) commands to Gerrit workflo
 *   `repo`
     *   `repo create`
         *   `<name>`: Create a new project.
+    *   `repo delete`: Delete a project.
+        *   `[<repository>]`: The repository to delete.
+        *   `--yes`: Confirm deletion without prompting.
+        *   `--help`: Show help for command
     *   `repo archive`: Archive a project (Set state to read-only).
         *   `[<repository>]`: The repository to archive.
         *   `-y, --yes`: Skip the confirmation prompt
@@ -320,9 +324,6 @@ Gerrit "Projects" are equivalent to Repositories.
     *   `[<directory>]`: Directory to clone into.
     *   `--no-upstream`: Do not add an upstream remote when cloning a fork
     *   `-u, --upstream-remote-name string`: Upstream remote name when cloning a fork (default "upstream")
-    *   `--help`: Show help for command
-*   `repo delete`: Delete a project.
-    *   `--yes`: Confirm deletion without prompting.
     *   `--help`: Show help for command
 *   `repo set-default`: Configure default repository for this directory.
     *   `-v, --view`: View the current default repository.

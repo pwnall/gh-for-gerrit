@@ -59,6 +59,15 @@ pub enum RepoCommands {
         /// The name of the project
         name: String,
     },
+    /// Delete a project
+    Delete {
+        /// The repository to delete
+        repository: Option<String>,
+
+        /// Confirm deletion without prompting
+        #[arg(long)]
+        yes: bool,
+    },
     /// Edit repository settings
     Edit {
         /// The repository to edit

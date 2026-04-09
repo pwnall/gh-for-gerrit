@@ -1,5 +1,6 @@
 pub mod archive;
 pub mod create;
+pub mod delete;
 pub mod edit;
 pub mod list;
 pub mod unarchive;
@@ -69,6 +70,7 @@ pub async fn execute(client: &GerritClient, cmd: &RepoCommands) -> Result<()> {
     match cmd {
         RepoCommands::Archive { .. } => archive::execute(client, cmd).await,
         RepoCommands::Create { name } => create::execute(client, name).await,
+        RepoCommands::Delete { repository, yes } => delete::execute(client, repository, *yes).await,
         RepoCommands::Edit { .. } => edit::execute(client, cmd).await,
         RepoCommands::List { .. } => list::execute(client, cmd).await,
         RepoCommands::Unarchive { .. } => unarchive::execute(client, cmd).await,
