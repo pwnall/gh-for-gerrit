@@ -213,6 +213,27 @@ pub enum LabelCommands {
         #[arg(short = 'R', long)]
         repo: Option<String>,
     },
+    /// Edit a label
+    Edit {
+        /// Name of the label to edit
+        name: String,
+
+        /// Color of the label
+        #[arg(short = 'c', long)]
+        color: Option<String>,
+
+        /// Description of the label
+        #[arg(short = 'd', long)]
+        description: Option<String>,
+
+        /// New name of the label
+        #[arg(short = 'n', long = "name")]
+        new_name: Option<String>,
+
+        /// Select another repository using the [HOST/]OWNER/REPO format
+        #[arg(short = 'R', long)]
+        repo: Option<String>,
+    },
     /// Delete a label from a repository
     Delete {
         /// Name of the label

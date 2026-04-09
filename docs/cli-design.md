@@ -183,6 +183,11 @@ This document tracks the mapping of GitHub CLI (`gh`) commands to Gerrit workflo
         *   `-d, --description string`: Description of the label
         *   `-f, --force`: Update the label color and description if label already exists
         *   `--help`: Show help for command
+    *   `edit`: Edit a label.
+        *   `-c, --color string`: Color of the label
+        *   `-d, --description string`: Description of the label
+        *   `-n, --name string`: New name of the label
+        *   `--help`: Show help for command
         *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
     *   `delete`: Delete a label from a repository.
         *   `<name>`: Name of the label to delete.
@@ -459,12 +464,6 @@ Gerrit "Projects" are equivalent to Repositories.
         *   `--help`: Show help for command
     *   `--help`: Show help for command
 *   `label`: Manage Gerrit review labels.
-    *   `edit`: Edit a label.
-        *   `-c, --color string`: Color of the label
-        *   `-d, --description string`: Description of the label
-        *   `-n, --name string`: New name of the label
-        *   `--help`: Show help for command
-        *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
     *   `list`: List labels in a repository.
         *   `-q, --jq expression`: Filter JSON output using a jq expression
         *   `--json fields`: Output JSON with the specified fields
