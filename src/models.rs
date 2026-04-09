@@ -20,7 +20,17 @@ pub struct ChangeDetail {
     pub branch: String,
     pub subject: String,
     pub status: String,
+    pub topic: Option<String>,
     pub current_revision: Option<String>,
+    pub revisions: Option<std::collections::HashMap<String, RevisionInfo>>,
+}
+
+#[derive(Deserialize, Debug)]
+#[allow(dead_code)]
+pub struct RevisionInfo {
+    pub _number: u32,
+    #[serde(rename = "ref")]
+    pub ref_: Option<String>,
 }
 
 pub fn truncate(s: &str, max_chars: usize) -> String {

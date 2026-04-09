@@ -9,6 +9,12 @@ This document tracks the mapping of GitHub CLI (`gh`) commands to Gerrit workflo
         *   `-L, --limit <int>`: Maximum number of items to fetch.
     *   `pr view`
         *   `<change>`: View change details by number.
+    *   `pr checkout`
+        *   `<change>`: Check out a change in git (via `refs/changes/xx/yyyyy/zz`).
+        *   `-b, --branch <string>`: Local branch name to use.
+        *   `--detach`: Checkout change with a detached HEAD.
+        *   `-f, --force`: Reset the existing local branch.
+        *   `--recurse-submodules`: Update all submodules after checkout
     *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
     *   `--help`: Show help for command
 *   `search`
@@ -66,13 +72,6 @@ Gerrit treats "Changes" identically to Pull Requests.
     *   `-q, --jq expression`: Filter JSON output using a jq expression
     *   `--json fields`: Output JSON with the specified fields
     *   `-t, --template string`: Format JSON output using a Go template; see "gh help formatting"
-    *   `--help`: Show help for command
-    *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
-*   `pr checkout`: Check out a change in git (via `refs/changes/xx/yyyyy/zz`).
-    *   `-b, --branch <string>`: Local branch name to use.
-    *   `--detach`: Checkout change with a detached HEAD.
-    *   `-f, --force`: Reset the existing local branch.
-    *   `--recurse-submodules`: Update all submodules after checkout
     *   `--help`: Show help for command
     *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
 *   `pr review`: Add a review/vote to a change.

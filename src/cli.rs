@@ -84,4 +84,25 @@ pub enum PrCommands {
         /// The change ID or number
         change: String,
     },
+    /// Check out a change in git
+    Checkout {
+        /// The change ID or number
+        change: String,
+
+        /// Local branch name to use
+        #[arg(short = 'b', long)]
+        branch: Option<String>,
+
+        /// Checkout PR with a detached HEAD
+        #[arg(long)]
+        detach: bool,
+
+        /// Reset the existing local branch to the latest state of the pull request
+        #[arg(short = 'f', long)]
+        force: bool,
+
+        /// Update all submodules after checkout
+        #[arg(long)]
+        recurse_submodules: bool,
+    },
 }
