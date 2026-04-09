@@ -31,6 +31,7 @@ See [docs/cli-design.md](docs/cli-design.md) for a detailed breakdown of which `
 *   `gh pr list` -> List open changes.
 *   `gh pr view <id>` -> View change details.
 *   `gh pr checkout <id>` -> Check out a change in git.
+*   `gh pr review <id>` -> Add a review/vote to a change.
 *   `gh search prs <query>` -> Search for Gerrit changes using Gerrit's query syntax.
 *   `gh browse <id>` -> Open a Gerrit change in the web browser.
 *   `gh repo create <name>` -> Create a new Gerrit project.
@@ -59,7 +60,7 @@ The project employs a robust integration testing strategy to verify real-world c
 The codebase is structured to scale cleanly as more commands are added, with each major command getting its own directory/file:
 
 *   `src/cli.rs`: Defines the command-line interface using `clap`.
-*   `src/client.rs`: Contains the `GerritClient` for interacting with the REST API.
+*   `src/client.rs`: Contains the `GerritClient` for interacting with the REST API. It now supports `fetch_json`, `put_json`, and `post_json` methods to cover various REST API requirements.
 *   `src/models.rs`: Defines the JSON data models and shared utilities. Models have been updated to parse the `revisions` map (via `?o=CURRENT_REVISION`) to support git ref lookups for checkout commands.
 *   `src/commands/`: Contains the implementations for each command.
     *   `src/commands/pr/`: Handles `pr` subcommands (`list`, `view`, `checkout`).

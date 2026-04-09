@@ -15,6 +15,14 @@ This document tracks the mapping of GitHub CLI (`gh`) commands to Gerrit workflo
         *   `--detach`: Checkout change with a detached HEAD.
         *   `-f, --force`: Reset the existing local branch.
         *   `--recurse-submodules`: Update all submodules after checkout
+    *   `pr review`: Add a review/vote to a change.
+        *   `-a, --approve`: Map to `Code-Review+2`.
+        *   `-b, --body <string>`: Specify the body of a review.
+        *   `-F, --body-file <file>`: Read body text from file.
+        *   `-c, --comment`: Add a message without voting (or `Code-Review+0`).
+        *   `-r, --request-changes`: Map to `Code-Review-1` or `Code-Review-2`.
+        *   `--help`: Show help for command
+        *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
     *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
     *   `--help`: Show help for command
 *   `search`
@@ -72,14 +80,6 @@ Gerrit treats "Changes" identically to Pull Requests.
     *   `-q, --jq expression`: Filter JSON output using a jq expression
     *   `--json fields`: Output JSON with the specified fields
     *   `-t, --template string`: Format JSON output using a Go template; see "gh help formatting"
-    *   `--help`: Show help for command
-    *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
-*   `pr review`: Add a review/vote to a change.
-    *   `-a, --approve`: Map to `Code-Review+2`.
-    *   `-b, --body <string>`: Specify the body of a review.
-    *   `-F, --body-file <file>`: Read body text from file.
-    *   `-c, --comment`: Add a message without voting (or `Code-Review+0`).
-    *   `-r, --request-changes`: Map to `Code-Review-1` or `Code-Review-2`.
     *   `--help`: Show help for command
     *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
 *   `pr edit`: Edit a change's metadata.

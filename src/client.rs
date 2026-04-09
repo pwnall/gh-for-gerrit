@@ -89,6 +89,14 @@ impl GerritClient {
     ) -> Result<T> {
         self.request(reqwest::Method::PUT, path, Some(body)).await
     }
+
+    pub async fn post_json<T: for<'de> serde::Deserialize<'de>>(
+        &self,
+        path: &str,
+        body: serde_json::Value,
+    ) -> Result<T> {
+        self.request(reqwest::Method::POST, path, Some(body)).await
+    }
 }
 
 fn load_gitcookies(host_url: &str) -> Option<(String, String)> {

@@ -105,4 +105,29 @@ pub enum PrCommands {
         #[arg(long)]
         recurse_submodules: bool,
     },
+    /// Add a review/vote to a change
+    Review {
+        /// The change ID or number
+        change: String,
+
+        /// Approve pull request
+        #[arg(short = 'a', long, conflicts_with_all = ["comment", "request_changes"])]
+        approve: bool,
+
+        /// Specify the body of a review
+        #[arg(short = 'b', long)]
+        body: Option<String>,
+
+        /// Read body text from file (use "-" to read from standard input)
+        #[arg(short = 'F', long, name = "body-file", conflicts_with = "body")]
+        body_file: Option<String>,
+
+        /// Comment on a pull request
+        #[arg(short = 'c', long, conflicts_with_all = ["approve", "request_changes"])]
+        comment: bool,
+
+        /// Request changes on a pull request
+        #[arg(short = 'r', long, conflicts_with_all = ["approve", "comment"])]
+        request_changes: bool,
+    },
 }

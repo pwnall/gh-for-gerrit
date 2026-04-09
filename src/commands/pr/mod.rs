@@ -1,6 +1,7 @@
 pub mod list;
 pub mod view;
 pub mod checkout;
+pub mod review;
 
 use crate::cli::PrCommands;
 use crate::client::GerritClient;
@@ -24,6 +25,25 @@ pub async fn execute(client: &GerritClient, cmd: &PrCommands) -> Result<()> {
                 *detach,
                 *force,
                 *recurse_submodules,
+            )
+            .await
+        }
+        PrCommands::Review {
+            change,
+            approve,
+            body,
+            body_file,
+            comment,
+            request_changes,
+        } => {
+            review::execute(
+                client,
+                change,
+                *approve,
+                body.clone(),
+                body_file.clone(),
+                *comment,
+                *request_changes,
             )
             .await
         }
