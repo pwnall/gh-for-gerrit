@@ -298,6 +298,16 @@ pub enum SearchCommands {
         #[arg(short = 'n', long, default_value_t = 30)]
         limit: u32,
     },
+    /// Search for commits
+    Commits {
+        /// The Gerrit query string
+        #[arg(default_value = "")]
+        query: String,
+
+        /// Maximum number of commits to fetch
+        #[arg(short = 'L', long, default_value_t = 30)]
+        limit: u32,
+    },
     /// Search for repositories
     Repos {
         /// The Gerrit query string

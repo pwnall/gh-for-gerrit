@@ -134,6 +134,9 @@ This document tracks the mapping of GitHub CLI (`gh`) commands to Gerrit workflo
     *   `search prs`
         *   `<query>`: Search using Gerrit's query syntax.
         *   `-L, --limit <int>`: Maximum number of items to fetch.
+    *   `search commits`
+        *   `[<query>]`: Search using Gerrit's query syntax.
+        *   `-L, --limit <int>`: Maximum number of commits to fetch.
     *   `search repos`
         *   `<query>`: Search using Gerrit's query syntax.
         *   `-L, --limit <int>`: Maximum number of items to fetch.
@@ -306,30 +309,6 @@ Gerrit treats "Changes" identically to Pull Requests.
     *   `-t, --template string`: Format JSON output using a Go template; see "gh help formatting"
     *   `--updated date`: Filter on last updated at date
     *   `--visibility strings`: Filter based on repository visibility: {public|private|internal}
-    *   `--help`: Show help for command
-*   `search commits`: Search for commits.
-    *   `--author <string>`: Filter by author.
-    *   `--committer <string>`: Filter by committer.
-    *   `--hash <string>`: Filter by commit hash.
-    *   `-L, --limit <int>`: Maximum number of commits to fetch.
-    *   `-R, --repo <strings>`: Filter on repository.
-    *   `--author-date date`: Filter based on authored date
-    *   `--author-email string`: Filter on author email
-    *   `--author-name string`: Filter on author name
-    *   `--committer-date date`: Filter based on committed date
-    *   `--committer-email string`: Filter on committer email
-    *   `--committer-name string`: Filter on committer name
-    *   `-q, --jq expression`: Filter JSON output using a jq expression
-    *   `--json fields`: Output JSON with the specified fields
-    *   `--merge`: Filter on merge commits
-    *   `--order string`: Order of commits returned, ignored unless '--sort' flag is specified: {asc|desc} (default "desc")
-    *   `--owner strings`: Filter on repository owner
-    *   `--parent string`: Filter by parent hash
-    *   `--sort string`: Sort fetched commits: {author-date|committer-date} (default "best-match")
-    *   `-t, --template string`: Format JSON output using a Go template; see "gh help formatting"
-    *   `--tree string`: Filter by tree hash
-    *   `--visibility strings`: Filter based on repository visibility: {public|private|internal}
-    *   `-w, --web`: Open the search query in the web browser
     *   `--help`: Show help for command
 
 ### Repository (`repo`)

@@ -37,10 +37,20 @@ pub struct SubmitRequirementResultInfo {
 
 #[derive(Deserialize, Debug)]
 #[allow(dead_code)]
+pub struct GitPersonInfo {
+    pub name: String,
+    pub email: String,
+    pub date: String,
+    pub tz: i32,
+}
+
+#[derive(Deserialize, Debug)]
+#[allow(dead_code)]
 pub struct RevisionInfo {
     pub _number: u32,
     #[serde(rename = "ref")]
     pub ref_: Option<String>,
+    pub commit: Option<CommitInfo>,
 }
 
 pub fn truncate(s: &str, max_chars: usize) -> String {
@@ -86,9 +96,11 @@ pub struct WebLinkInfo {
 #[derive(Deserialize, Debug)]
 #[allow(dead_code)]
 pub struct CommitInfo {
-    pub commit: String,
+    pub commit: Option<String>,
     pub subject: String,
     pub message: String,
+    pub author: Option<GitPersonInfo>,
+    pub committer: Option<GitPersonInfo>,
 }
 
 #[derive(Serialize, Deserialize, Debug)]
