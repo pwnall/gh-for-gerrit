@@ -79,6 +79,13 @@ pub enum PrCommands {
         #[arg(short = 'n', long, default_value_t = 30)]
         limit: u32,
     },
+    /// Show status of relevant open changes
+    Status {
+        /// Display the merge conflict status of each change
+        #[arg(short = 'c', long)]
+        conflict_status: bool,
+    },
+
     /// View a change
     View {
         /// The change ID or number

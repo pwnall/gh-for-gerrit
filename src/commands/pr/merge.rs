@@ -43,8 +43,8 @@ pub async fn execute(
         .await
         .context("Failed to submit change")?;
 
-    let change: ChangeInfo = serde_json::from_value(response)
-        .context("Failed to parse submit response")?;
+    let change: ChangeInfo =
+        serde_json::from_value(response).context("Failed to parse submit response")?;
 
     println!("✓ Merged change {} ({})", change._number, change.subject);
 

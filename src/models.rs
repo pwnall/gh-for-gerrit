@@ -9,6 +9,7 @@ pub struct ChangeInfo {
     pub branch: String,
     pub subject: String,
     pub status: String,
+    pub mergeable: Option<bool>,
 }
 
 #[derive(Deserialize, Debug)]
@@ -20,6 +21,7 @@ pub struct ChangeDetail {
     pub branch: String,
     pub subject: String,
     pub status: String,
+    pub mergeable: Option<bool>,
     pub topic: Option<String>,
     pub current_revision: Option<String>,
     pub revisions: Option<std::collections::HashMap<String, RevisionInfo>>,

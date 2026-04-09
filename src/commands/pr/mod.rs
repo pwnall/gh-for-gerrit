@@ -5,6 +5,7 @@ pub mod list;
 pub mod merge;
 pub mod ready;
 pub mod review;
+pub mod status;
 pub mod view;
 
 use crate::cli::PrCommands;
@@ -13,6 +14,7 @@ use anyhow::Result;
 
 pub async fn execute(client: &GerritClient, cmd: &PrCommands) -> Result<()> {
     match cmd {
+        PrCommands::Status { conflict_status } => status::execute(client, *conflict_status).await,
         PrCommands::List { limit } => list::execute(client, *limit).await,
         PrCommands::View { change } => view::execute(client, change).await,
         PrCommands::Ready { change, undo } => ready::execute(client, change, *undo).await,
@@ -56,7 +58,18 @@ pub async fn execute(client: &GerritClient, cmd: &PrCommands) -> Result<()> {
             name_only,
             patch,
             web,
-        } => diff::execute(client, change, color.clone(), exclude, *name_only, *patch, *web).await,
+        } => {
+            diff::execute(
+                client,
+                change,
+                color.clone(),
+                exclude,
+                *name_only,
+                *patch,
+                *web,
+            )
+            .await
+        }
         PrCommands::Checkout {
             change,
             branch,

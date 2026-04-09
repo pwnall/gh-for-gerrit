@@ -36,6 +36,7 @@ See [docs/cli-design.md](docs/cli-design.md) for a detailed breakdown of which `
 *   `gh pr ready <id>` -> Mark a WIP (Work In Progress) change as ready for review.
 *   `gh pr diff <id>` -> View changes in a pull request.
 *   `gh pr merge <id>` -> Submit a change.
+*   `gh pr status` -> Show status of relevant open changes.
 *   `gh search prs <query>` -> Search for Gerrit changes using Gerrit's query syntax.
 *   `gh browse <id>` -> Open a Gerrit change in the web browser.
 *   `gh repo create <name>` -> Create a new Gerrit project.
@@ -65,7 +66,7 @@ The codebase is structured to scale cleanly as more commands are added, with eac
 
 *   `src/cli.rs`: Defines the command-line interface using `clap`.
 *   `src/client.rs`: Contains the `GerritClient` for interacting with the REST API. It supports `fetch_json` (GET), `fetch_raw` (GET raw response body for endpoints that return base64 text, like `/patch`), `put_json`, `post_json`, and `delete_json` methods to cover REST API requirements.
-*   `src/models.rs`: Defines the JSON data models and shared utilities. Models have been updated to parse the `revisions` map (via `?o=CURRENT_REVISION`) to support git ref lookups for checkout commands, and `CommitInfo` for parsing full commit messages.
+*   `src/models.rs`: Defines the JSON data models and shared utilities. Models have been updated to parse the `revisions` map (via `?o=CURRENT_REVISION`) to support git ref lookups for checkout commands, and `CommitInfo` for parsing full commit messages. `ChangeInfo` has also been updated with `mergeable` to track conflict status, though note that `mergeable` may not be present in list queries (`GET /changes/?q=...`) and might require fetching individual change details.
 *   `src/commands/`: Contains the implementations for each command.
     *   `src/commands/pr/`: Handles `pr` subcommands (`list`, `view`, `checkout`, `review`, `edit`, `diff`).
     *   `src/commands/search/`: Handles `search` subcommands (`prs`).

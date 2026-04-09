@@ -34,7 +34,7 @@ fn test_pr_diff_integration() {
             "--exclude",
             "*.txt",
             "--color",
-            "always"
+            "always",
         ])
         .output()
         .expect("Failed to execute gh-for-gerrit");

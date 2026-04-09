@@ -1,6 +1,6 @@
 use crate::client::GerritClient;
 use anyhow::{Context, Result};
-use base64::{engine::general_purpose, Engine as _};
+use base64::{Engine as _, engine::general_purpose};
 use glob::Pattern;
 
 pub async fn execute(
@@ -32,12 +32,7 @@ pub async fn execute(
     Ok(())
 }
 
-fn format_diff(
-    full_patch: &str,
-    exclude: &[String],
-    name_only: bool,
-    patch: bool,
-) -> String {
+fn format_diff(full_patch: &str, exclude: &[String], name_only: bool, patch: bool) -> String {
     let exclude_patterns: Vec<Pattern> = exclude
         .iter()
         .filter_map(|p| Pattern::new(p).ok())
@@ -45,7 +40,7 @@ fn format_diff(
 
     let mut parts = full_patch.split("\ndiff --git ").peekable();
     let header = parts.next().unwrap_or("");
-    
+
     let mut output = String::new();
 
     if patch && exclude.is_empty() && !name_only {
@@ -59,7 +54,7 @@ fn format_diff(
 
     for chunk in parts {
         let full_chunk = format!("diff --git {}", chunk);
-        
+
         let first_line = full_chunk.lines().next().unwrap_or("");
         let file_path = if let Some(stripped) = first_line.strip_prefix("diff --git a/") {
             if let Some(space_idx) = stripped.find(" b/") {
@@ -160,4 +155,3 @@ index 3..4
         assert!(out.contains("src/file2.rs"));
     }
 }
-
