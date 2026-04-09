@@ -13,7 +13,7 @@ pub struct GerritClient {
 impl GerritClient {
     pub fn new(host: String) -> Self {
         let host_cleaned = host.trim_end_matches('/').to_string();
-        
+
         let auth = std::env::var("GERRIT_USERNAME")
             .ok()
             .zip(std::env::var("GERRIT_PASSWORD").ok())
@@ -59,7 +59,9 @@ impl GerritClient {
         let res = response.text().await?;
 
         if status == StatusCode::UNAUTHORIZED {
-            anyhow::bail!("Authentication required (401). Check GERRIT_USERNAME, GERRIT_PASSWORD or ~/.gitcookies.");
+            anyhow::bail!(
+                "Authentication required (401). Check GERRIT_USERNAME, GERRIT_PASSWORD or ~/.gitcookies."
+            );
         }
         if status == StatusCode::FORBIDDEN {
             anyhow::bail!("Access forbidden (403). Ensure the user has correct permissions.");
@@ -97,6 +99,10 @@ impl GerritClient {
     ) -> Result<T> {
         self.request(reqwest::Method::POST, path, Some(body)).await
     }
+
+    pub async fn delete_json<T: for<'de> serde::Deserialize<'de>>(&self, path: &str) -> Result<T> {
+        self.request(reqwest::Method::DELETE, path, None).await
+    }
 }
 
 fn load_gitcookies(host_url: &str) -> Option<(String, String)> {
@@ -108,7 +114,7 @@ fn load_gitcookies(host_url: &str) -> Option<(String, String)> {
         });
 
     let content = std::fs::read_to_string(cookie_file).ok()?;
-    
+
     let target_domain = host_url
         .trim_start_matches("http://")
         .trim_start_matches("https://")
@@ -141,4 +147,3 @@ fn load_gitcookies(host_url: &str) -> Option<(String, String)> {
 
     None
 }
-

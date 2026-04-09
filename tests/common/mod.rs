@@ -1,6 +1,6 @@
+use std::path::PathBuf;
 use std::process::Command;
 use std::time::{Duration, Instant};
-use std::path::PathBuf;
 
 pub struct GerritContainer {
     pub container_id: String,
@@ -15,7 +15,8 @@ impl GerritContainer {
             .args(&[
                 "run",
                 "-d",
-                "-p", "0:8080", // Random port
+                "-p",
+                "0:8080", // Random port
                 "gerritcodereview/gerrit:latest",
             ])
             .output()
@@ -38,10 +39,10 @@ impl GerritContainer {
             .parse::<u16>()
             .expect("Failed to parse port");
 
-        let mut container = Self { 
-            container_id, 
-            port, 
-            cookies_path: PathBuf::new() 
+        let mut container = Self {
+            container_id,
+            port,
+            cookies_path: PathBuf::new(),
         };
 
         container.wait_for_ready();
@@ -62,7 +63,10 @@ impl GerritContainer {
         println!("Waiting for Gerrit to be ready at {}...", self.url());
         let mut ready = false;
         while start.elapsed() < timeout {
-            if let Ok(res) = client.get(format!("{}/config/server/version", self.url())).send() {
+            if let Ok(res) = client
+                .get(format!("{}/config/server/version", self.url()))
+                .send()
+            {
                 if res.status().is_success() {
                     ready = true;
                     break;
@@ -87,16 +91,20 @@ impl GerritContainer {
             .body(r#"{"generate": true}"#)
             .send()
             .expect("Failed to call password.http endpoint");
-        
-        assert!(res.status().is_success(), "Failed to generate HTTP password");
+
+        assert!(
+            res.status().is_success(),
+            "Failed to generate HTTP password"
+        );
         let res_text = res.text().unwrap();
         let json_str = res_text.strip_prefix(")]}'\n").unwrap_or(&res_text);
-        let generated_password: String = serde_json::from_str(json_str).expect("Failed to parse generated password JSON");
+        let generated_password: String =
+            serde_json::from_str(json_str).expect("Failed to parse generated password JSON");
 
         let temp_dir = std::env::temp_dir();
         self.cookies_path = temp_dir.join(format!("gitcookies_{}", self.container_id));
         let host_domain = self.url().trim_start_matches("http://").to_string();
-        
+
         let cookie_line = format!(
             "{}\tFALSE\t/\tFALSE\t2147483647\to\t{}={}\n",
             host_domain, username, generated_password

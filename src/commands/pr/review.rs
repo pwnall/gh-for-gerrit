@@ -79,14 +79,16 @@ mod tests {
 
     #[test]
     fn test_build_payload_request_changes_with_body() {
-        let payload = build_payload(false, Some("Needs work".to_string()), None, false, true).unwrap();
+        let payload =
+            build_payload(false, Some("Needs work".to_string()), None, false, true).unwrap();
         assert_eq!(payload["labels"]["Code-Review"], -1);
         assert_eq!(payload["message"], "Needs work");
     }
 
     #[test]
     fn test_build_payload_comment() {
-        let payload = build_payload(false, Some("Just a comment".to_string()), None, true, false).unwrap();
+        let payload =
+            build_payload(false, Some("Just a comment".to_string()), None, true, false).unwrap();
         assert!(payload.get("labels").is_none());
         assert_eq!(payload["message"], "Just a comment");
     }

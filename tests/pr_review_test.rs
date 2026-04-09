@@ -1,9 +1,9 @@
 mod common;
 
-use std::process::Command;
 use common::GerritContainer;
-use std::io::Write;
 use std::fs::File;
+use std::io::Write;
+use std::process::Command;
 
 #[test]
 fn test_pr_review_integration_not_found() {
@@ -49,7 +49,15 @@ fn test_pr_review_body_file() {
 
     let output = Command::new(binary_path)
         .env("GIT_COOKIES_PATH", &container.cookies_path)
-        .args(&["--host", &host, "pr", "review", "99999", "-F", file_path.to_str().unwrap()])
+        .args(&[
+            "--host",
+            &host,
+            "pr",
+            "review",
+            "99999",
+            "-F",
+            file_path.to_str().unwrap(),
+        ])
         .output()
         .expect("Failed to execute gh-for-gerrit");
 

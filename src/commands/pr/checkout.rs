@@ -50,7 +50,10 @@ pub async fn execute(
         checkout_cmd.arg("FETCH_HEAD");
     } else {
         let branch_name = branch_arg.unwrap_or_else(|| {
-            detail.topic.clone().unwrap_or_else(|| format!("change-{}", detail._number))
+            detail
+                .topic
+                .clone()
+                .unwrap_or_else(|| format!("change-{}", detail._number))
         });
 
         if force {

@@ -1,7 +1,7 @@
 mod common;
 
-use std::process::Command;
 use common::GerritContainer;
+use std::process::Command;
 
 #[test]
 fn test_browse_integration() {
@@ -10,9 +10,9 @@ fn test_browse_integration() {
     let binary_path = env!("CARGO_BIN_EXE_gh-for-gerrit");
 
     // webbrowser::open might fail in headless environments or depending on the OS setup.
-    // We just run it and ensure the output says "Opening..." and it doesn't crash 
+    // We just run it and ensure the output says "Opening..." and it doesn't crash
     // unconditionally on the URL building.
-    
+
     // Some CI systems have BROWSER=/bin/true to prevent it failing.
     let output = Command::new(binary_path)
         .env("BROWSER", "/bin/true")

@@ -1,12 +1,15 @@
 use crate::client::GerritClient;
-use crate::models::{truncate, ChangeInfo};
+use crate::models::{ChangeInfo, truncate};
 use anyhow::Result;
 
 pub async fn execute(client: &GerritClient, limit: u32) -> Result<()> {
     let path = format!("/changes/?q=status:open&n={}", limit);
     let changes: Vec<ChangeInfo> = client.fetch_json(&path).await?;
 
-    println!("{:<10} {:<20} {:<15} {}", "NUMBER", "PROJECT", "BRANCH", "SUBJECT");
+    println!(
+        "{:<10} {:<20} {:<15} {}",
+        "NUMBER", "PROJECT", "BRANCH", "SUBJECT"
+    );
     for change in changes {
         println!(
             "{:<10} {:<20} {:<15} {}",

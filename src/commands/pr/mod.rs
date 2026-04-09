@@ -1,7 +1,8 @@
-pub mod list;
-pub mod view;
 pub mod checkout;
+pub mod edit;
+pub mod list;
 pub mod review;
+pub mod view;
 
 use crate::cli::PrCommands;
 use crate::client::GerritClient;
@@ -44,6 +45,35 @@ pub async fn execute(client: &GerritClient, cmd: &PrCommands) -> Result<()> {
                 body_file.clone(),
                 *comment,
                 *request_changes,
+            )
+            .await
+        }
+        PrCommands::Edit {
+            change,
+            add_assignee,
+            add_label,
+            add_reviewer,
+            base,
+            body,
+            body_file,
+            remove_assignee,
+            remove_label,
+            remove_reviewer,
+            title,
+        } => {
+            edit::execute(
+                client,
+                change,
+                add_assignee,
+                add_label,
+                add_reviewer,
+                base,
+                body,
+                body_file,
+                remove_assignee,
+                remove_label,
+                remove_reviewer,
+                title,
             )
             .await
         }

@@ -130,4 +130,49 @@ pub enum PrCommands {
         #[arg(short = 'r', long, conflicts_with_all = ["approve", "comment"])]
         request_changes: bool,
     },
+    /// Edit a change's metadata
+    Edit {
+        /// The change ID or number
+        change: String,
+
+        /// Add assigned users by their login
+        #[arg(long, value_delimiter = ',')]
+        add_assignee: Vec<String>,
+
+        /// Add labels by name
+        #[arg(long, value_delimiter = ',')]
+        add_label: Vec<String>,
+
+        /// Add reviewers by their login
+        #[arg(long, value_delimiter = ',')]
+        add_reviewer: Vec<String>,
+
+        /// Change the base branch for this change
+        #[arg(short = 'B', long)]
+        base: Option<String>,
+
+        /// Set the new body
+        #[arg(short = 'b', long)]
+        body: Option<String>,
+
+        /// Read body text from file (use "-" to read from standard input)
+        #[arg(short = 'F', long, name = "body-file", conflicts_with = "body")]
+        body_file: Option<String>,
+
+        /// Remove assigned users by their login
+        #[arg(long, value_delimiter = ',')]
+        remove_assignee: Vec<String>,
+
+        /// Remove labels by name
+        #[arg(long, value_delimiter = ',')]
+        remove_label: Vec<String>,
+
+        /// Remove reviewers by their login
+        #[arg(long, value_delimiter = ',')]
+        remove_reviewer: Vec<String>,
+
+        /// Set the new title
+        #[arg(short = 't', long)]
+        title: Option<String>,
+    },
 }

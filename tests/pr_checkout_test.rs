@@ -1,7 +1,7 @@
 mod common;
 
-use std::process::Command;
 use common::GerritContainer;
+use std::process::Command;
 
 #[test]
 fn test_pr_checkout_integration_not_found() {

@@ -9,6 +9,18 @@ This document tracks the mapping of GitHub CLI (`gh`) commands to Gerrit workflo
         *   `-L, --limit <int>`: Maximum number of items to fetch.
     *   `pr view`
         *   `<change>`: View change details by number.
+    *   `pr edit`: Edit a change's metadata.
+        *   `<change>`: Edit change by number.
+        *   `--add-assignee <login>`: Add assigned users by their login.
+        *   `--add-label <name>`: Add labels (hashtags) by name.
+        *   `--add-reviewer <login>`: Add reviewers to the change.
+        *   `-B, --base <branch>`: Change the base branch for the change.
+        *   `-b, --body <string>`: Update the commit message body.
+        *   `-F, --body-file <file>`: Read body text from file.
+        *   `--remove-assignee <login>`: Remove assigned users by their login.
+        *   `--remove-label <name>`: Remove labels (hashtags) by name.
+        *   `--remove-reviewer <login>`: Remove reviewers from the change.
+        *   `-t, --title <string>`: Update the commit message subject.
     *   `pr checkout`
         *   `<change>`: Check out a change in git (via `refs/changes/xx/yyyyy/zz`).
         *   `-b, --branch <string>`: Local branch name to use.
@@ -80,23 +92,6 @@ Gerrit treats "Changes" identically to Pull Requests.
     *   `-q, --jq expression`: Filter JSON output using a jq expression
     *   `--json fields`: Output JSON with the specified fields
     *   `-t, --template string`: Format JSON output using a Go template; see "gh help formatting"
-    *   `--help`: Show help for command
-    *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
-*   `pr edit`: Edit a change's metadata.
-    *   `--add-reviewer <login>`: Add reviewers to the change.
-    *   `-B, --base <branch>`: Change the base branch for the change.
-    *   `-b, --body <string>`: Update the commit message body.
-    *   `-F, --body-file <file>`: Read body text from file.
-    *   `--remove-reviewer <login>`: Remove reviewers from the change.
-    *   `-t, --title <string>`: Update the commit message subject.
-    *   `--add-assignee login`: Add assigned users by their login. Use "@me" to assign yourself, or "@copilot" to assign Copilot.
-    *   `--add-label name`: Add labels by name
-    *   `--add-project title`: Add the pull request to projects by title
-    *   `-m, --milestone name`: Edit the milestone the pull request belongs to by name
-    *   `--remove-assignee login`: Remove assigned users by their login. Use "@me" to unassign yourself, or "@copilot" to unassign Copilot.
-    *   `--remove-label name`: Remove labels by name
-    *   `--remove-milestone`: Remove the milestone association from the pull request
-    *   `--remove-project title`: Remove the pull request from projects by title
     *   `--help`: Show help for command
     *   `-R, --repo [HOST/]OWNER/REPO`: Select another repository using the [HOST/]OWNER/REPO format
 *   `pr diff`: View changes in a pull request.

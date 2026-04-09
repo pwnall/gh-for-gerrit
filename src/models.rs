@@ -52,3 +52,11 @@ mod tests {
         assert_eq!(truncate("a slightly longer string", 10), "a slightly…");
     }
 }
+
+#[derive(Deserialize, Debug)]
+#[allow(dead_code)]
+pub struct CommitInfo {
+    pub commit: String,
+    pub subject: String,
+    pub message: String,
+}
