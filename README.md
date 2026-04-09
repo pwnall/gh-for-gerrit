@@ -44,6 +44,7 @@ See [docs/cli-design.md](docs/cli-design.md) for a detailed breakdown of which `
 *   `gh pr status` -> Show status of relevant open changes.
 *   `gh pr update-branch <id>` -> Rebase a change on top of its destination branch.
 *   `gh search prs <query>` -> Search for Gerrit changes using Gerrit's query syntax.
+*   `gh search repos <query>` -> Search for Gerrit projects using Gerrit's query syntax.
 *   `gh browse <id>` -> Open a Gerrit change in the web browser.
 *   `gh repo create <name>` -> Create a new Gerrit project.
 *   `gh repo list` -> List Gerrit projects.
@@ -88,6 +89,7 @@ The codebase is structured to scale cleanly as more commands are added, with eac
 *   **Update-Branch**: The `gh pr update-branch` command is implemented via Gerrit's `POST /changes/{id}/rebase` API, as Gerrit changes are updated exclusively by rebasing (merge commits from updates aren't natively supported in the same way as GitHub).
 *   **Revert Commit Messages**: The Gerrit REST API's `RevertInput` only takes a single `message` string rather than a separate title and body. To maintain compatibility with GitHub CLI's `--title` and `--body` flags, `gh pr revert` combines them. If only `--body` is provided, the CLI first fetches the change to prepend `Revert "{subject}"` so the resulting commit message retains context.
 *   **Git Remote Parsing**: Gerrit project names frequently contain slashes (e.g. `platform/frameworks/base`). When inferring the current project from `git config --get remote.origin.url`, the CLI carefully strips the scheme (`https://`, `ssh://`) and the `/a/` authenticated prefix without breaking slash-separated project names.
+*   **Project Queries vs Lists**: The Gerrit REST API returns a dictionary (`BTreeMap<String, ProjectInfo>`) when listing projects via `GET /projects/` (used by `repo list`), but it returns an array (`Vec<ProjectInfo>`) when querying with the `query` parameter via `GET /projects/?query=` (used by `search repos`). Also, the query endpoint's returned array natively includes project descriptions without requiring the `d=1` query flag.
 
 ## Planned Features (Inspired by `gh`)
 

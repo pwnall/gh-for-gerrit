@@ -35,7 +35,15 @@ fn test_repo_view_integration() {
     // Test with branch flag
     let view_branch_output = Command::new(binary_path)
         .env("GIT_COOKIES_PATH", &container.cookies_path)
-        .args(&["--host", &host, "repo", "view", "test-repo-for-view", "--branch", "main"])
+        .args(&[
+            "--host",
+            &host,
+            "repo",
+            "view",
+            "test-repo-for-view",
+            "--branch",
+            "main",
+        ])
         .output()
         .expect("Failed to execute gh-for-gerrit view --branch");
 
@@ -63,5 +71,7 @@ fn test_repo_view_missing_repo() {
 
     assert!(!view_output.status.success());
     let stderr = String::from_utf8_lossy(&view_output.stderr);
-    assert!(stderr.contains("No repository provided and could not infer from current git repository"));
+    assert!(
+        stderr.contains("No repository provided and could not infer from current git repository")
+    );
 }

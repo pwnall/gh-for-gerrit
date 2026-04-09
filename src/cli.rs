@@ -143,6 +143,15 @@ pub enum SearchCommands {
         #[arg(short = 'n', long, default_value_t = 30)]
         limit: u32,
     },
+    /// Search for repositories
+    Repos {
+        /// The Gerrit query string
+        query: String,
+
+        /// Maximum number of repositories to fetch
+        #[arg(short = 'L', long, default_value_t = 30)]
+        limit: u32,
+    },
 }
 
 #[derive(Subcommand)]
