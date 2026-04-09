@@ -183,3 +183,14 @@ pub struct AccountInput {
     pub name: Option<String>,
     pub email: Option<String>,
 }
+
+#[derive(Deserialize, Debug)]
+#[allow(dead_code)]
+pub struct GpgKeyInfo {
+    pub id: Option<String>,
+    pub fingerprint: Option<String>,
+    pub user_ids: Option<Vec<String>>,
+    pub key: Option<String>,
+    pub status: Option<String>,
+    pub problems: Option<Vec<String>>,
+}

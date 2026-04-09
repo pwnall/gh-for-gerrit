@@ -16,6 +16,11 @@ pub struct Cli {
 
 #[derive(Subcommand)]
 pub enum Commands {
+    /// Manage GPG keys
+    GpgKey {
+        #[command(subcommand)]
+        gpg_key_command: GpgKeyCommands,
+    },
     /// Manage pull requests / changes
     Pr {
         #[command(subcommand)]
@@ -782,4 +787,30 @@ pub enum PrCommands {
         #[arg(short = 't', long)]
         subject: Option<String>,
     },
+}
+
+#[derive(Subcommand)]
+pub enum GpgKeyCommands {
+    /// Add a GPG key to your Gerrit account
+    Add {
+        /// File containing the GPG public key
+        #[arg(value_name = "key-file")]
+        key_file: Option<String>,
+
+        /// Title for the new key
+        #[arg(short = 't', long)]
+        title: Option<String>,
+    },
+    /// Delete a GPG key from your Gerrit account
+    Delete {
+        /// Key ID to delete
+        #[arg(value_name = "key-id")]
+        key_id: String,
+
+        /// Skip the confirmation prompt
+        #[arg(short = 'y', long)]
+        yes: bool,
+    },
+    /// Lists GPG keys in your Gerrit account
+    List,
 }

@@ -55,6 +55,9 @@ See [docs/cli-design.md](docs/cli-design.md) for a detailed breakdown of which `
 *   `gh repo unarchive [<name>]` -> Unarchive a project (set state to active).
 *   `gh repo edit [<name>]` -> Edit project settings (description, default branch).
 *   `gh repo view [<name>]` -> View project details (name inferred from git remote if omitted).
+*   `gh gpg-key add [<key-file>]` -> Add a GPG key to your Gerrit account.
+*   `gh gpg-key delete <key-id>` -> Delete a GPG key.
+*   `gh gpg-key list` -> List your GPG keys.
 *   `gh auth status` -> Check authentication status (GERRIT_USERNAME/GERRIT_PASSWORD env vars).
 *   `gh label clone <source-repository> [--force] [--repo <dest>]` -> Clones review labels from one project to another.
 *   `gh label create <name> [--color <string>] [--description <string>] [--force] [--repo <dest>]` -> Create a new review label.
@@ -112,6 +115,7 @@ The codebase is structured to scale cleanly as more commands are added, with eac
 *   **Label Creation Values**: When creating a new label via `PUT /projects/{project-name}/labels/{label-name}`, Gerrit requires the `values` map to be populated. Omitting it results in a `400 Bad Request: values are required`. To implement label creation seamlessly, the CLI provides a set of default dummy values (e.g. `0`, `-1`, `+1`) during creation.
 *   **Label Deletion**: When deleting a label via `DELETE /projects/{project-name}/labels/{label-name}`, the API returns `204 No Content`. The `delete_json` client method successfully parses this as an empty JSON object (`serde_json::Value::Null`).
 *   **Label Editing**: Both label creation and editing use the `PUT /projects/{project-name}/labels/{label-name}` endpoint. To rename a label during an edit, the `name` field in the JSON body is populated with the new name. Gerrit does not natively support label colors, so the `--color` flag is accepted for CLI compatibility but ignored by the API payload.
+*   **GPG Keys**: The Gerrit REST API accepts a JSON array of raw GPG public key strings under the `"add"` field for `POST /accounts/self/gpgkeys`. We read from a file or stdin and pass the raw string. Gerrit does not natively store titles for GPG keys, so `--title` is ignored.
 *   **Label Listing**: The Gerrit REST API `GET /projects/{project-name}/labels/` does not expose the creation time or last updated time of labels. Therefore, when `gh label list` is invoked with `--sort created` (which is the default in `gh`), it defaults to sorting alphabetically by name.
 *   **Raw API Requests (`api`)**: Implementing `gh api` required exposing a `request_builder` method on `GerritClient` to allow constructing raw requests with custom HTTP methods, headers, and query parameters directly, bypassing the strict JSON serialization bounds of the other helper methods. It also required careful emulation of `gh`'s behavior where `GET` requests with payload data (`--field` or `--raw-field`) are automatically promoted to `POST` unless explicitly overriden via `-X GET`.
 

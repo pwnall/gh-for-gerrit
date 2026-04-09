@@ -17,6 +17,7 @@ async fn main() -> Result<()> {
 
     match &cli.command {
         Commands::Pr { pr_command } => commands::pr::execute(&client, pr_command).await?,
+        Commands::GpgKey { gpg_key_command } => commands::gpg_key::execute(&client, gpg_key_command).await?,
         Commands::Browse { change } => commands::browse::execute(&client, change).await?,
         Commands::Search { search_command } => {
             commands::search::execute(&client, search_command).await?

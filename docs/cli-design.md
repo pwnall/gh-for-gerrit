@@ -213,6 +213,18 @@ This document tracks the mapping of GitHub CLI (`gh`) commands to Gerrit workflo
     *   `-t, --template string`: Format JSON output using a Go template; see "gh help formatting"
     *   `--verbose`: Include full HTTP request and response in the output
     *   `--help`: Show help for command
+*   `gpg-key`
+    *   `add`: Add a GPG key to your Gerrit account.
+        *   `[<key-file>]`: File containing the GPG public key.
+        *   `-t, --title string`: Title for the new key
+        *   `--help`: Show help for command
+    *   `delete`: Delete a GPG key from your Gerrit account.
+        *   `<key-id>`: Key ID to delete.
+        *   `-y, --yes`: Skip the confirmation prompt
+        *   `--help`: Show help for command
+    *   `list`: Lists GPG keys in your Gerrit account.
+        *   `--help`: Show help for command
+    *   `--help`: Show help for command
 *   `auth`
     *   `auth status`: Check authentication status.
     *   `--help`: Show help for command
@@ -469,16 +481,6 @@ Gerrit "Projects" are equivalent to Repositories.
         *   `--help`: Show help for command
     *   `set`: Update configuration with a value.
         *   `-h, --host string`: Set per-host setting
-        *   `--help`: Show help for command
-    *   `--help`: Show help for command
-*   `gpg-key`: Manage GPG keys.
-    *   `add`: Add a GPG key to your Gerrit account.
-        *   `-t, --title string`: Title for the new key
-        *   `--help`: Show help for command
-    *   `delete`: Delete a GPG key from your Gerrit account.
-        *   `-y, --yes`: Skip the confirmation prompt
-        *   `--help`: Show help for command
-    *   `list`: Lists GPG keys in your Gerrit account.
         *   `--help`: Show help for command
     *   `--help`: Show help for command
 *   `ssh-key`: Manage SSH keys.
