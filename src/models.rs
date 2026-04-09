@@ -65,6 +65,26 @@ mod tests {
 
 #[derive(Deserialize, Debug)]
 #[allow(dead_code)]
+pub struct ProjectInfo {
+    pub id: String,
+    pub name: Option<String>,
+    pub parent: Option<String>,
+    pub description: Option<String>,
+    pub state: Option<String>,
+    pub branches: Option<std::collections::HashMap<String, String>>,
+    pub web_links: Option<Vec<WebLinkInfo>>,
+}
+
+#[derive(Deserialize, Debug)]
+#[allow(dead_code)]
+pub struct WebLinkInfo {
+    pub name: String,
+    pub url: String,
+    pub image_url: Option<String>,
+}
+
+#[derive(Deserialize, Debug)]
+#[allow(dead_code)]
 pub struct CommitInfo {
     pub commit: String,
     pub subject: String,

@@ -8,12 +8,12 @@ pub fn build_endpoint(change: &str) -> String {
 }
 
 pub async fn execute(client: &GerritClient, change: &str, _rebase: bool) -> Result<()> {
-    // In Gerrit, update-branch is essentially always a rebase. 
+    // In Gerrit, update-branch is essentially always a rebase.
     // We send an empty RebaseInput to rebase on top of the latest target branch.
     let path = build_endpoint(change);
     let payload = json!({});
 
-    // The API responds with ChangeInfo. 
+    // The API responds with ChangeInfo.
     let _response: serde_json::Value = client.post_json(&path, payload).await?;
 
     println!("Successfully rebased change {}", change);

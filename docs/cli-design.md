@@ -114,6 +114,19 @@ This document tracks the mapping of GitHub CLI (`gh`) commands to Gerrit workflo
 *   `repo`
     *   `repo create`
         *   `<name>`: Create a new project.
+    *   `repo list`: List Gerrit projects.
+        *   `-L, --limit <int>`: Maximum number of projects to list.
+        *   `--archived`: Show only archived repositories
+        *   `--fork`: Show only forks
+        *   `-q, --jq expression`: Filter JSON output using a jq expression
+        *   `--json fields`: Output JSON with the specified fields
+        *   `-l, --language string`: Filter by primary coding language
+        *   `--no-archived`: Omit archived repositories
+        *   `--source`: Show only non-forks
+        *   `-t, --template string`: Format JSON output using a Go template; see "gh help formatting"
+        *   `--topic strings`: Filter by topic
+        *   `--visibility string`: Filter by repository visibility: {public|private|internal}
+        *   `--help`: Show help for command
     *   `--help`: Show help for command
 *   `browse`
     *   `browse <change>`: Open a change in the web browser.
@@ -310,19 +323,6 @@ Gerrit "Projects" are equivalent to Repositories.
     *   `[<directory>]`: Directory to clone into.
     *   `--no-upstream`: Do not add an upstream remote when cloning a fork
     *   `-u, --upstream-remote-name string`: Upstream remote name when cloning a fork (default "upstream")
-    *   `--help`: Show help for command
-*   `repo list`: List Gerrit projects.
-    *   `-L, --limit <int>`: Maximum number of projects to list.
-    *   `--archived`: Show only archived repositories
-    *   `--fork`: Show only forks
-    *   `-q, --jq expression`: Filter JSON output using a jq expression
-    *   `--json fields`: Output JSON with the specified fields
-    *   `-l, --language string`: Filter by primary coding language
-    *   `--no-archived`: Omit archived repositories
-    *   `--source`: Show only non-forks
-    *   `-t, --template string`: Format JSON output using a Go template; see "gh help formatting"
-    *   `--topic strings`: Filter by topic
-    *   `--visibility string`: Filter by repository visibility: {public|private|internal}
     *   `--help`: Show help for command
 *   `repo view`: View project details.
     *   `-b, --branch <string>`: View a specific branch.

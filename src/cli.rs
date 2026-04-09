@@ -50,6 +50,55 @@ pub enum RepoCommands {
         /// The name of the project
         name: String,
     },
+    /// List Gerrit projects
+    List {
+        /// Maximum number of projects to list
+        #[arg(short = 'L', long, default_value_t = 30)]
+        limit: u32,
+
+        /// Show only archived repositories
+        #[arg(long, conflicts_with = "no_archived")]
+        archived: bool,
+
+        /// Show only forks
+        #[arg(long)]
+        fork: bool,
+
+        /// Filter JSON output using a jq expression
+        #[arg(short = 'q', long, name = "expression")]
+        jq: Option<String>,
+
+        /// Output JSON with the specified fields
+        #[arg(long, name = "fields")]
+        json: Option<String>,
+
+        /// Filter by primary coding language
+        #[arg(short = 'l', long)]
+        language: Option<String>,
+
+        /// Omit archived repositories
+        #[arg(long)]
+        no_archived: bool,
+
+        /// Show only non-forks
+        #[arg(long)]
+        source: bool,
+
+        /// Format JSON output using a Go template
+        #[arg(short = 't', long, name = "string")]
+        template: Option<String>,
+
+        /// Filter by topic
+        #[arg(long, value_delimiter = ',')]
+        topic: Vec<String>,
+
+        /// Filter by repository visibility: {public|private|internal}
+        #[arg(long)]
+        visibility: Option<String>,
+
+        /// The owner (prefix in Gerrit) to filter by
+        owner: Option<String>,
+    },
 }
 
 #[derive(Subcommand)]
